@@ -1,0 +1,629 @@
+{
+  "Event": {
+    "uuid": "f7adc66a-2230-5d9b-9487-31060b724054",
+    "Attribute": [
+      {
+        "uuid": "9f777afb-f6b5-5396-88fd-d36baf1af2ba",
+        "type": "ip-dst|port",
+        "value": "196.251.122.187|5000",
+        "category": "Network activity",
+        "to_ids": true,
+        "disable_correlation": false,
+        "comment": "C2 (WebSocket, Kestrel), endpoint /ws",
+        "first_seen": "2026-12-05T00:00:00+00:00"
+      },
+      {
+        "uuid": "129ad693-8764-5d8f-a438-6bf6487116bc",
+        "type": "url",
+        "value": "ws://196.251.122.187:5000/ws",
+        "category": "Network activity",
+        "to_ids": true,
+        "disable_correlation": false,
+        "comment": "C2 WebSocket endpoint (GET /ws?a=<build_id>[&b=<session>]&c=<host_uuid>)",
+        "first_seen": "2026-12-05T00:00:00+00:00"
+      },
+      {
+        "uuid": "e17e9590-cb2e-508c-befc-abdaf9dd2f8f",
+        "type": "ip-dst",
+        "value": "91.92.33.5",
+        "category": "Network activity",
+        "to_ids": true,
+        "disable_correlation": false,
+        "comment": "Stage-1 staging server (Apache, open directory)",
+        "first_seen": "2026-12-05T00:00:00+00:00"
+      },
+      {
+        "uuid": "1e52c7c8-3c6f-5711-810f-f2087137fa48",
+        "type": "url",
+        "value": "http://91.92.33.5/test",
+        "category": "Network activity",
+        "to_ids": true,
+        "disable_correlation": false,
+        "comment": "Stage-1 script, first wave",
+        "first_seen": "2026-12-05T00:00:00+00:00"
+      },
+      {
+        "uuid": "165f4ddd-efb4-5620-a1d4-8fa95771557e",
+        "type": "url",
+        "value": "http://91.92.33.5/test.bin",
+        "category": "Network activity",
+        "to_ids": true,
+        "disable_correlation": false,
+        "comment": "Loader download, first wave",
+        "first_seen": "2026-12-05T00:00:00+00:00"
+      },
+      {
+        "uuid": "c55d6bd0-5d1b-55d4-9992-49ed82c4b29d",
+        "type": "url",
+        "value": "http://91.92.33.5/useful-tools",
+        "category": "Network activity",
+        "to_ids": true,
+        "disable_correlation": false,
+        "comment": "Stage-1 script, second wave",
+        "first_seen": "2026-12-07T00:00:00+00:00"
+      },
+      {
+        "uuid": "80053837-3844-5bcf-876a-6c1d49cdee98",
+        "type": "url",
+        "value": "http://91.92.33.5/useful-tools.bin",
+        "category": "Network activity",
+        "to_ids": true,
+        "disable_correlation": false,
+        "comment": "Loader download, second wave",
+        "first_seen": "2026-12-07T00:00:00+00:00"
+      },
+      {
+        "uuid": "2b52607a-4b06-548a-8e3a-42513a3f509b",
+        "type": "text",
+        "value": "pypi:compress-template==0.4.6",
+        "category": "Payload delivery",
+        "to_ids": false,
+        "disable_correlation": false,
+        "comment": "package: Malicious PyPI package (OSV MAL-2026-21158), modified copy of colorama",
+        "first_seen": "2026-12-05T00:00:00+00:00"
+      },
+      {
+        "uuid": "9889c63e-200f-594c-af38-7f5ea450d0c5",
+        "type": "text",
+        "value": "d291cGxicHRmOHZ4MzR31XmkAkFzcOiWNQqSTeyc5m5Juvi4f1ElLKTnmZV4Eac",
+        "category": "Network activity",
+        "to_ids": true,
+        "disable_correlation": false,
+        "comment": "build_id: Implant build_id, first wave (sent as a= in /ws handshake)",
+        "first_seen": "2026-12-05T00:00:00+00:00"
+      },
+      {
+        "uuid": "4b66e202-3e8a-588a-993a-2eee3a61896a",
+        "type": "text",
+        "value": "MmR6M3R2Nm9xdGUwdGNvagKnktUnMEggJ_978IHsrZ3CSff9f2cktsqmZZN3FQI",
+        "category": "Network activity",
+        "to_ids": true,
+        "disable_correlation": false,
+        "comment": "build_id: Implant build_id, second wave (sent as a= in /ws handshake)",
+        "first_seen": "2026-12-07T00:00:00+00:00"
+      },
+      {
+        "uuid": "dfac2e43-649f-5fbf-91cb-7791ac4bceaa",
+        "type": "text",
+        "value": "/Users/user/Documents/Server/Client/Agent/out/arm64/agent.dylib",
+        "category": "Other",
+        "to_ids": false,
+        "disable_correlation": false,
+        "comment": "string: Payload install name / build path",
+        "first_seen": "2026-12-05T00:00:00+00:00"
+      },
+      {
+        "uuid": "b4b850ca-c3fd-521e-aff9-7102f121a3a9",
+        "type": "text",
+        "value": "ZCH1",
+        "category": "Other",
+        "to_ids": false,
+        "disable_correlation": false,
+        "comment": "string: Encrypted payload container magic (version 2) in the loader",
+        "first_seen": "2026-10-26T00:00:00+00:00"
+      },
+      {
+        "uuid": "4f9db42e-81a0-5196-8111-0199177bc461",
+        "type": "text",
+        "value": "ge11nn050000_7294863ad7d4_000000000000_000000000000",
+        "category": "Network activity",
+        "to_ids": false,
+        "disable_correlation": false,
+        "comment": "ja4h: JA4H of the implant WebSocket handshake",
+        "first_seen": "2026-12-05T00:00:00+00:00"
+      },
+      {
+        "uuid": "3e9ad904-f8a1-57dc-adf1-9c1c5cc091ce",
+        "type": "yara",
+        "value": "rule MacOS_WSAgent_Payload_Dylib\n{\n    meta:\n        description = \"macOS arm64 'agent.dylib' WebSocket backdoor (payload decrypted from obfuscated loader reported by @L0Psec, Dec 2026)\"\n        author = \"Marc Rivero Lopez | @seifreed\"\n        date = \"2026-12-11\"\n        reference = \"https://medium.com/@seifreed/an-obfuscated-macos-backdoor-linked-to-a-malicious-pypi-package-bb9b4116e700\"\n        hash1 = \"ef92e794624c3ce909ce34ebd7f2277081fc58a7e28c9be092fcab39873df97e\"\n        hash2 = \"a48ec8ded384f554838e91e8daca26217383653b984ed1872a3acb3c74132b8b\"\n    strings:\n        $path  = \"/Server/Client/Agent/out/\" ascii\n        $ws1   = \"/ws?a=\" ascii\n        $ws2   = \"url: scheme must be ws:// or wss://\" ascii\n        $tls1  = \"server public key does not match pin\" ascii\n        $tls2  = \"N3wss12tls_stream_tE\" ascii\n        $tls3  = \"N3wss12tcp_stream_tE\" ascii\n        $dlg1  = \"DLGFieldSpec\" ascii\n        $dlg2  = \"DLGCall\" ascii\n        $od    = \"verifyPassword:error:\" ascii\n        $exp   = \"transport already running\" ascii\n        $rtti  = \"11transport_t17enqueue_operation\" ascii\n        $tls4  = \"unencrypted record after key exchange\" ascii\n        $ws3   = \"ws: ping payload too large\" ascii\n    condition:\n        (uint32(0) == 0xfeedfacf or uint32(0) == 0xbebafeca) and\n        ($path or 7 of them)\n}\n\nrule MacOS_WSAgent_Obfuscated_Loader\n{\n    meta:\n        description = \"Obfuscated arm64 Mach-O loader: dlsym as sole import, ChaCha20-encrypted zstd dylib, reflective in-memory loading\"\n        author = \"Marc Rivero Lopez | @seifreed\"\n        date = \"2026-12-11\"\n        reference = \"https://medium.com/@seifreed/an-obfuscated-macos-backdoor-linked-to-a-malicious-pypi-package-bb9b4116e700\"\n        hash1 = \"2646172219515a647256f2d9a508614984e8d8ada242a503e88fd2ff531ff0cd\"\n        hash2 = \"f43de835fd204f7a2c9d62a5f14f4de4d162556cd1a22b561056f43bff01a6e1\"\n        hash3 = \"91db6179dc008b3a2b1a1c665845fbd63800b958d3e705938139479e551b3927\"\n    strings:\n        // \"ZCH1\" container magic (u32 ver=2 follows). Bespoke to this loader;\n        // this is the anchor that keeps Rust/mimalloc napi-rs dylibs out.\n        $zch1   = \"ZCH1\" ascii\n        $chacha = \"expand 32-byte k\" ascii\n        $dlsym  = \"_dlsym\" ascii\n        $libsys = \"/usr/lib/libSystem.B.dylib\" ascii\n        $other1 = \"_malloc\" ascii\n        $other2 = \"_printf\" ascii\n        $other3 = \"_objc_msgSend\" ascii\n        $other4 = \"_dlopen\" ascii\n    condition:\n        uint32(0) == 0xfeedfacf and filesize < 3MB and\n        uint32(4) == 0x0100000c and\n        $zch1 and $chacha and $dlsym and $libsys and\n        none of ($other*)\n}\n\nrule MacOS_WSAgent_Comms_Stack\n{\n    meta:\n        description = \"Hand-written wss:: WebSocket + TLS 1.3 stack of the macOS WS Agent, keyed on the author's bespoke diagnostic strings. Survives build-path, command-layer and ws:// -> wss:// changes; also catches any reuse of this custom stack.\"\n        author = \"Marc Rivero Lopez | @seifreed\"\n        date = \"2026-12-11\"\n        reference = \"https://medium.com/@seifreed/an-obfuscated-macos-backdoor-linked-to-a-malicious-pypi-package-bb9b4116e700\"\n        hash1 = \"ef92e794624c3ce909ce34ebd7f2277081fc58a7e28c9be092fcab39873df97e\"\n        hash2 = \"a48ec8ded384f554838e91e8daca26217383653b984ed1872a3acb3c74132b8b\"\n    strings:\n        // Author-written error strings unique to this hand-rolled stack.\n        $t1 = \"no trust anchor configured (set pin_spki_sha256, verify_chain or insecure)\" ascii\n        $t2 = \"unencrypted record after key exchange\" ascii\n        $t3 = \"url: scheme must be ws:// or wss://\" ascii\n        $w1 = \"ws: ping payload too large\" ascii\n        $w2 = \"websocket is not connected\" ascii\n        $w3 = \"transport already running\" ascii\n        $w4 = \"http: bad Sec-WebSocket-Accept\" ascii\n        // RTTI of the transport/stream classes in the wss:: namespace.\n        $r1 = \"N3wss12tls_stream_tE\" ascii\n        $r2 = \"N3wss12tcp_stream_tE\" ascii\n        $r3 = \"11transport_t17enqueue_operation\" ascii\n    condition:\n        (uint32(0) == 0xfeedfacf or uint32(0) == 0xbebafeca) and\n        filesize < 5MB and\n        3 of them\n}",
+        "category": "Artifacts dropped",
+        "to_ids": false,
+        "disable_correlation": false,
+        "comment": "macOS WS Agent detection rules"
+      },
+      {
+        "uuid": "ef8f3e0f-e639-58c3-9a99-70c609523a45",
+        "type": "snort",
+        "value": "# macOS WS agent (agent.dylib) — C2 WebSocket handshake. Derived statically from the request builder (payload 0x1C918).\n# The implant sends exactly: Host, Upgrade, Connection, Sec-WebSocket-Key, Sec-WebSocket-Version (no User-Agent/Accept/Origin).\n# JA4H: ge11nn050000_7294863ad7d4_000000000000_000000000000\nalert http $HOME_NET any -> $EXTERNAL_NET any (msg:\"MALWARE macOS WS agent C2 WebSocket handshake (/ws?a=<build_id>&c=<hostuuid>)\"; flow:established,to_server; http.method; content:\"GET\"; http.uri; content:\"/ws?a=\"; startswith; fast_pattern; pcre:\"/^\\/ws\\?a=[A-Za-z0-9_-]{60,64}(?:&b=[^&]{1,128})?&c=(?:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})?(?:&|$)/\"; http.header_names; content:\"|0d 0a|Host|0d 0a|Upgrade|0d 0a|Connection|0d 0a|Sec-WebSocket-Key|0d 0a|Sec-WebSocket-Version|0d 0a 0d 0a|\"; bsize:73; flowbits:set,wsagent.handshake; metadata:author Marc Rivero Lopez | @seifreed, created_at 2026_12_11, sha256 2646172219515a647256f2d9a508614984e8d8ada242a503e88fd2ff531ff0cd, sha256 f43de835fd204f7a2c9d62a5f14f4de4d162556cd1a22b561056f43bff01a6e1, sha256 ef92e794624c3ce909ce34ebd7f2277081fc58a7e28c9be092fcab39873df97e, sha256 a48ec8ded384f554838e91e8daca26217383653b984ed1872a3acb3c74132b8b; reference:url,medium.com/@seifreed/an-obfuscated-macos-backdoor-linked-to-a-malicious-pypi-package-bb9b4116e700; classtype:trojan-activity; sid:3026121101; rev:3;)\nalert tcp $HOME_NET any -> 196.251.122.187 5000 (msg:\"MALWARE macOS WS agent known C2 196.251.122.187:5000\"; flow:established,to_server; content:\"GET /ws?a=\"; startswith; metadata:author Marc Rivero Lopez | @seifreed, created_at 2026_12_11, sha256 2646172219515a647256f2d9a508614984e8d8ada242a503e88fd2ff531ff0cd, sha256 f43de835fd204f7a2c9d62a5f14f4de4d162556cd1a22b561056f43bff01a6e1, sha256 ef92e794624c3ce909ce34ebd7f2277081fc58a7e28c9be092fcab39873df97e, sha256 a48ec8ded384f554838e91e8daca26217383653b984ed1872a3acb3c74132b8b; reference:url,medium.com/@seifreed/an-obfuscated-macos-backdoor-linked-to-a-malicious-pypi-package-bb9b4116e700; classtype:trojan-activity; sid:3026121102; rev:1;)\nalert http $HOME_NET any -> $EXTERNAL_NET any (msg:\"MALWARE macOS WS agent stage-1 download (useful-tools/test from 91.92.33.5)\"; flow:established,to_server; http.host; content:\"91.92.33.5\"; bsize:10; http.uri; pcre:\"/^\\/(?:test|useful-tools)(?:\\.bin)?$/\"; metadata:author Marc Rivero Lopez | @seifreed, created_at 2026_12_11, sha256 2646172219515a647256f2d9a508614984e8d8ada242a503e88fd2ff531ff0cd, sha256 f43de835fd204f7a2c9d62a5f14f4de4d162556cd1a22b561056f43bff01a6e1, sha256 ef92e794624c3ce909ce34ebd7f2277081fc58a7e28c9be092fcab39873df97e, sha256 a48ec8ded384f554838e91e8daca26217383653b984ed1872a3acb3c74132b8b; reference:url,medium.com/@seifreed/an-obfuscated-macos-backdoor-linked-to-a-malicious-pypi-package-bb9b4116e700; classtype:trojan-activity; sid:3026121103; rev:2;)\n# C2 -> implant command frame. Server frames are unmasked and the u16 opcode at offset 0 is encoded with a fixed, keyless mask,\n# so op N always starts the payload with 00 (0x100-2*N) (op 0 = 00 00, op 0x1B exec = 00 ca). Requires the implant handshake (sid 3026121101) on the same flow.\nalert websocket $EXTERNAL_NET any -> $HOME_NET any (msg:\"MALWARE macOS WS agent C2 command frame (encoded opcode)\"; flow:established,to_client; flowbits:isset,wsagent.handshake; websocket.opcode:binary; websocket.payload; content:\"|00|\"; startswith; pcre:\"/^\\x00[\\x00\\xca\\xcc\\xce\\xd0\\xd2\\xd4\\xd6\\xd8\\xda\\xdc\\xde\\xe0\\xe2\\xe4\\xe6\\xe8\\xea\\xec\\xee\\xf0\\xf2\\xf4\\xf6\\xf8\\xfa\\xfc\\xfe]/s\"; metadata:author Marc Rivero Lopez | @seifreed, created_at 2026_12_11, sha256 2646172219515a647256f2d9a508614984e8d8ada242a503e88fd2ff531ff0cd, sha256 f43de835fd204f7a2c9d62a5f14f4de4d162556cd1a22b561056f43bff01a6e1, sha256 ef92e794624c3ce909ce34ebd7f2277081fc58a7e28c9be092fcab39873df97e, sha256 a48ec8ded384f554838e91e8daca26217383653b984ed1872a3acb3c74132b8b; reference:url,medium.com/@seifreed/an-obfuscated-macos-backdoor-linked-to-a-malicious-pypi-package-bb9b4116e700; reference:url,medium.com/@seifreed/an-obfuscated-macos-backdoor-linked-to-a-malicious-pypi-package-bb9b4116e700; classtype:command-and-control; sid:3026121104; rev:1;)",
+        "category": "Network activity",
+        "to_ids": false,
+        "disable_correlation": false,
+        "comment": "macOS WS Agent detection rules"
+      },
+      {
+        "uuid": "45bfbc61-bd34-5157-9a5c-f0043c496c8d",
+        "type": "link",
+        "value": "https://medium.com/@seifreed/an-obfuscated-macos-backdoor-linked-to-a-malicious-pypi-package-bb9b4116e700",
+        "category": "External analysis",
+        "to_ids": false,
+        "disable_correlation": false,
+        "comment": "Article"
+      },
+      {
+        "uuid": "fa73be4b-259d-5f6b-baa4-9ae029f543d1",
+        "type": "link",
+        "value": "https://x.com/L0Psec/status/2130775650965377029",
+        "category": "External analysis",
+        "to_ids": false,
+        "disable_correlation": false,
+        "comment": "Public source"
+      },
+      {
+        "uuid": "f9b6d7f8-62e7-5c4f-b2de-b987991040b7",
+        "type": "link",
+        "value": "https://osv.dev/vulnerability/MAL-2026-21158",
+        "category": "External analysis",
+        "to_ids": false,
+        "disable_correlation": false,
+        "comment": "Public source"
+      },
+      {
+        "uuid": "fa29e5db-0fad-5213-a859-b2b14c433004",
+        "type": "comment",
+        "value": "The malicious PyPI package compress-template 0.4.6 (a trojanized copy of colorama) ships a modified colorama/initialise.py whose import-time hook would run a base64-encoded curl | bash one-liner on macOS and Linux. The published distribution, however, fails to import (an indentation error at colorama/initialise.py line 139), so the import-time hook never runs and execution was not observed from the package itself; the one-liner was extracted statically. That stage-1 script downloads an obfuscated arm64 Mach-O loader that decrypts a ChaCha20 + zstd \"ZCH1\" container and reflectively maps agent.dylib in memory. The backdoor talks to its C2 over a custom WebSocket protocol and provides file system access, file upload/exfiltration, process execution and operator-defined password-phishing dialogs validated against OpenDirectory. A second wave (useful-tools / useful-tools.bin) and an October 2026 test build of the same loader were also identified.",
+        "category": "Other",
+        "to_ids": false,
+        "disable_correlation": false
+      }
+    ],
+    "Object": [
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "1b7be36b-5a1e-5f8c-a8fa-9ecfb4898a3b",
+        "Attribute": [
+          {
+            "uuid": "66689045-4912-58a7-bfce-da952da4b9bc",
+            "object_relation": "sha256",
+            "value": "83cc39dcf64fa413dd32ab66edf758c0d1381b8b162db0f3da1f524efa8d1ab7",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "49c134d4-bd32-5e0e-88f0-abd718c7d0f6",
+            "object_relation": "md5",
+            "value": "0670494b06350861cd39d0dd97c9d8b8",
+            "type": "md5",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "67b1b964-4214-52fe-998e-5b78bdebb4f2",
+            "object_relation": "filename",
+            "value": "compress_template-0.4.6.tar.gz",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "Malicious PyPI sdist compress-template 0.4.6",
+        "first_seen": "2026-12-05T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "d670a073-8237-567c-8b6b-e3d99bc73c6f",
+        "Attribute": [
+          {
+            "uuid": "b3ac283c-f1d6-56f0-bfe5-497230a2820a",
+            "object_relation": "sha256",
+            "value": "a94093f3eda5b0bbdf361c05564ddc019684cb4b7f6c3a5d8aad191756454cfd",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "a74d7424-9fe5-557f-9d97-63d92e3955ef",
+            "object_relation": "filename",
+            "value": "colorama/initialise.py",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "Trojanized colorama/initialise.py (import-time hook with curl | bash one-liner; sdist fails to import, so it never runs)",
+        "first_seen": "2026-12-05T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "7325a2a8-ba60-53f9-8e54-26ae3a9e0da1",
+        "Attribute": [
+          {
+            "uuid": "1e120210-81ec-5caf-ae1b-8ba5c423877a",
+            "object_relation": "sha256",
+            "value": "2646172219515a647256f2d9a508614984e8d8ada242a503e88fd2ff531ff0cd",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "a8c91b5d-d70a-5c69-baf8-78e6d8c60502",
+            "object_relation": "md5",
+            "value": "0bb5c9fdde7e9cd05818a88550def305",
+            "type": "md5",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "5cca816e-52b3-5bb0-a77a-b28aaf0439d5",
+            "object_relation": "filename",
+            "value": "test.bin",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "Obfuscated arm64 Mach-O loader, first wave",
+        "first_seen": "2026-12-05T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "746ee695-eef1-5441-8906-f031be337ff4",
+        "Attribute": [
+          {
+            "uuid": "8e9b49a2-6369-5832-9cc5-388478948fe3",
+            "object_relation": "sha256",
+            "value": "ef92e794624c3ce909ce34ebd7f2277081fc58a7e28c9be092fcab39873df97e",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "037f4294-0433-5e9e-87b9-2178e201a90f",
+            "object_relation": "md5",
+            "value": "89964a900c2a5c7529f464aa434c59b0",
+            "type": "md5",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "5b66cb8f-1780-5bf8-9902-b40530b1247c",
+            "object_relation": "filename",
+            "value": "agent.dylib",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "macOS WS Agent backdoor payload, first wave (decrypted from loader)",
+        "first_seen": "2026-12-05T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "ba171592-bbce-5c35-84f0-645d01353b55",
+        "Attribute": [
+          {
+            "uuid": "0c5a6a29-f640-5d20-94c6-a5966945d5c7",
+            "object_relation": "sha256",
+            "value": "2869561d0cd3af91d15a35fa6bba2d72f585aab247e32c7a54cba844459ebad2",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "af9c469f-fdaa-54ec-b86e-cb98ed36f2c2",
+            "object_relation": "md5",
+            "value": "602ecfea72980cbf27adb8add4d56520",
+            "type": "md5",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "c60d3741-3334-5378-8677-558e8639afff",
+            "object_relation": "filename",
+            "value": "useful-tools",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "Stage-1 shell script, second wave (curl + xattr -c + exec)",
+        "first_seen": "2026-12-07T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "f7ba3baf-7fb3-5480-a876-bd0df1a2ad7d",
+        "Attribute": [
+          {
+            "uuid": "94cb929e-a4dc-52b6-8760-ae04a7fbbd42",
+            "object_relation": "sha256",
+            "value": "f43de835fd204f7a2c9d62a5f14f4de4d162556cd1a22b561056f43bff01a6e1",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "7527abcd-1fee-583f-b02c-9b1ce347bf7b",
+            "object_relation": "md5",
+            "value": "71ee4df4ce5077004e60d45416e23c6a",
+            "type": "md5",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "3f1194a0-5075-5cab-96e7-12221514502c",
+            "object_relation": "filename",
+            "value": "useful-tools.bin",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "Obfuscated arm64 Mach-O loader, second wave",
+        "first_seen": "2026-12-07T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "1ebb38fb-c90b-55f6-8813-e78d9fb78e39",
+        "Attribute": [
+          {
+            "uuid": "8438c421-ad93-541a-b0a4-08a20eac6088",
+            "object_relation": "sha256",
+            "value": "a48ec8ded384f554838e91e8daca26217383653b984ed1872a3acb3c74132b8b",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "43e60438-3bc9-549a-a158-cfc23b3aed7c",
+            "object_relation": "md5",
+            "value": "daf068caced589bd1b723126b75f091a",
+            "type": "md5",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "e56c223e-b909-5386-970a-4f68d4894161",
+            "object_relation": "filename",
+            "value": "agent.dylib",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "macOS WS Agent backdoor payload, second wave (decrypted from loader)",
+        "first_seen": "2026-12-07T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "8b1c7cd3-7571-5d1e-8670-ecf93f2955c9",
+        "Attribute": [
+          {
+            "uuid": "476df8f0-26e1-5a2c-b881-ae35987b54ee",
+            "object_relation": "sha256",
+            "value": "91db6179dc008b3a2b1a1c665845fbd63800b958d3e705938139479e551b3927",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "89d5b86a-657a-5bad-bea5-336f12c73747",
+            "object_relation": "md5",
+            "value": "285454e3b16543cd3451495e2bb0bdd1",
+            "type": "md5",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "Obfuscated loader, developer test build (same ZCH1 v2 container)",
+        "first_seen": "2026-10-26T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "37917c7d-7ee1-5df7-823b-18a0406cd36a",
+        "Attribute": [
+          {
+            "uuid": "e4b6a771-db9f-591d-bce9-74404e519f9b",
+            "object_relation": "sha256",
+            "value": "49e3fc2a844194cfac14f0135d9b98b04b541108705aedee5d64f3b7e257c9fd",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "ae2b8776-5e04-5538-b290-29e624100718",
+            "object_relation": "md5",
+            "value": "19322f45442d236cb8fea19fad6aa2cf",
+            "type": "md5",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "1c7eece3-1875-5256-9685-9c5323c05c81",
+            "object_relation": "filename",
+            "value": "test_dylib.dylib",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "Test payload (TestClass) decrypted from the October test build",
+        "first_seen": "2026-10-26T00:00:00+00:00"
+      }
+    ],
+    "Tag": [
+      {
+        "name": "tlp:clear"
+      },
+      {
+        "name": "type:OSINT"
+      },
+      {
+        "name": "malware_classification:malware-category=\"Backdoor\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Supply Chain Compromise: Compromise Software Dependencies and Development Tools - T1195.001\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"User Execution: Malicious Library - T1204.005\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Command and Scripting Interpreter: Python - T1059.006\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Command and Scripting Interpreter: Unix Shell - T1059.004\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Deobfuscate/Decode Files or Information - T1140\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Ingress Tool Transfer - T1105\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Subvert Trust Controls: Gatekeeper Bypass - T1553.001\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"File and Directory Permissions Modification: Linux and Mac File and Directory Permissions Modification - T1222.002\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Obfuscated Files or Information - T1027\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Obfuscated Files or Information: Encrypted/Encoded File - T1027.013\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Reflective Code Loading - T1620\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Hide Artifacts: Hidden Window - T1564.003\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Native API - T1106\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"System Owner/User Discovery - T1033\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"System Information Discovery - T1082\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"File and Directory Discovery - T1083\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Input Capture: GUI Input Capture - T1056.002\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Data from Local System - T1005\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Indicator Removal: File Deletion - T1070.004\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Application Layer Protocol: Web Protocols - T1071.001\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Non-Standard Port - T1571\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Data Encoding: Non-Standard Encoding - T1132.002\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Exfiltration Over C2 Channel - T1041\""
+      }
+    ],
+    "info": "PyPI compress-template: obfuscated macOS loader and in-memory WebSocket backdoor (macOS WS Agent)",
+    "date": "2026-12-11",
+    "threat_level_id": "2",
+    "analysis": "2",
+    "distribution": "3",
+    "published": false
+  }
+}

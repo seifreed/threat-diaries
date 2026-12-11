@@ -1,0 +1,425 @@
+{
+  "name": "PyPI compress-template: obfuscated macOS loader and in-memory WebSocket backdoor (macOS WS Agent)",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "The malicious PyPI package compress-template 0.4.6 (a trojanized copy of colorama) ships a modified colorama/initialise.py whose import-time hook would run a base64-encoded curl | bash one-liner on macOS and Linux. The published distribution, however, fails to import (an indentation error at colorama/initialise.py line 139), so the import-time hook never runs and execution was not observed from the package itself; the one-liner was extracted statically. That stage-1 script downloads an obfuscated arm64 Mach-O loader that decrypts a ChaCha20 + zstd \"ZCH1\" container and reflectively maps agent.dylib in memory; the loader was analysed separately. The backdoor talks to its C2 over a custom WebSocket protocol and provides file system access, file upload/exfiltration, process execution and operator-defined password-phishing dialogs validated against OpenDirectory. A second wave (useful-tools / useful-tools.bin) and an October 2026 test build of the same loader were also identified.\n\nAuthor: Marc Rivero Lopez | @seifreed. Article: https://medium.com/@seifreed/an-obfuscated-macos-backdoor-linked-to-a-malicious-pypi-package-bb9b4116e700",
+  "filters": {
+    "platforms": [
+      "macOS",
+      "Linux"
+    ]
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1195.001",
+      "tactic": "initial-access",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "Malicious PyPI package compress-template 0.4.6 (trojanized colorama)",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1195/001"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1204.005",
+      "tactic": "execution",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "Modified colorama import-time hook would run on import; published sdist fails to import (IndentationError), so execution was not observed from the package",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1204/005"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1059.006",
+      "tactic": "execution",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "Modified colorama/initialise.py import-time hook (_validate_terminal_encoding) would run the one-liner, but the sdist fails to import so it never runs",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1059/006"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1059.004",
+      "tactic": "execution",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "echo <b64> | base64 -d | bash; stage-1 shell scripts",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1059/004"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1140",
+      "tactic": "stealth",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "Base64 one-liner; loader decrypts ChaCha20 + zstd ZCH1 container in memory",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1140"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1105",
+      "tactic": "command-and-control",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "curl downloads test.bin / useful-tools.bin from 91.92.33.5",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1105"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1553.001",
+      "tactic": "defense-impairment",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "xattr -c strips com.apple.quarantine before execution",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1553/001"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1222.002",
+      "tactic": "defense-impairment",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "chmod +x on the downloaded loader; backdoor chmod command",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1222/002"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1027",
+      "tactic": "stealth",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "Post-link control-flow obfuscation, opaque predicates, PRNG-encrypted strings, dlsym-only imports",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1027"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1027.013",
+      "tactic": "stealth",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "agent.dylib embedded as ChaCha20 + zstd ZCH1 blob",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1027/013"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1620",
+      "tactic": "stealth",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "Custom Mach-O mapper: vm_allocate, chained fixups, mprotect, run() entry",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1620"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1564.003",
+      "tactic": "stealth",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "NSApplication activation policy accessory: no Dock icon or menu bar",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1564/003"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1106",
+      "tactic": "execution",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "posix_spawnp process execution, dlsym-resolved APIs",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1106"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1033",
+      "tactic": "discovery",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "op 0x01: getpwuid_r, getaudit_addr console user when root",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1033"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1082",
+      "tactic": "discovery",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "op 0x02 macOS version; gethostuuid host identifier",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1082"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1083",
+      "tactic": "discovery",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "std::filesystem listing and stat commands",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1083"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1056.002",
+      "tactic": "collection",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "op 0x04 C2-defined NSAlert with NSSecureTextField; op 0x03 ODRecord verifyPassword",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1056/002"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1056.002",
+      "tactic": "credential-access",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "op 0x04 C2-defined NSAlert with NSSecureTextField; op 0x03 ODRecord verifyPassword",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1056/002"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1005",
+      "tactic": "collection",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "Chunked file read commands",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1005"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1070.004",
+      "tactic": "stealth",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "rm -rf style remove command",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1070/004"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1071.001",
+      "tactic": "command-and-control",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "Custom WebSocket client, GET /ws?a=&c=",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1071/001"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1571",
+      "tactic": "command-and-control",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "C2 on TCP 5000",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1571"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1132.002",
+      "tactic": "command-and-control",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "Protocol fields masked with a keyless per-offset LCG step (fixed LCG constants); blobs in clear",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1132/002"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1041",
+      "tactic": "exfiltration",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "File upload over the WebSocket channel",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1041"
+        }
+      ]
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ffffff",
+      "#e60d0d"
+    ],
+    "minValue": 0,
+    "maxValue": 1
+  },
+  "legendItems": [
+    {
+      "label": "Observed in this campaign",
+      "color": "#e60d0d"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "author",
+      "value": "Marc Rivero Lopez | @seifreed"
+    },
+    {
+      "name": "article",
+      "value": "https://medium.com/@seifreed/an-obfuscated-macos-backdoor-linked-to-a-malicious-pypi-package-bb9b4116e700"
+    },
+    {
+      "name": "date",
+      "value": "2026-12-11"
+    }
+  ],
+  "links": [
+    {
+      "label": "Article",
+      "url": "https://medium.com/@seifreed/an-obfuscated-macos-backdoor-linked-to-a-malicious-pypi-package-bb9b4116e700"
+    }
+  ],
+  "showTacticRowBackground": true,
+  "tacticRowBackground": "#dddddd",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false,
+  "selectVisibleTechniques": false
+}

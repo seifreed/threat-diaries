@@ -1,0 +1,1672 @@
+{
+    "type": "bundle",
+    "id": "bundle--020df422-4846-506c-8e5a-c7fc388e8c61",
+    "objects": [
+        {
+            "type": "marking-definition",
+            "spec_version": "2.1",
+            "id": "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9",
+            "created": "2017-01-20T00:00:00.000Z",
+            "definition_type": "tlp",
+            "name": "TLP:WHITE",
+            "definition": {
+                "tlp": "white"
+            }
+        },
+        {
+            "type": "identity",
+            "spec_version": "2.1",
+            "id": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "Marc Rivero Lopez | @seifreed",
+            "identity_class": "individual"
+        },
+        {
+            "type": "malware",
+            "spec_version": "2.1",
+            "id": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "macOS WS Agent",
+            "description": "Previously undocumented macOS arm64 C++/Objective-C backdoor loaded in memory by an obfuscated loader. Custom WebSocket/TLS 1.3 stack, binary protocol with 27 command handlers (file system, upload/download, process execution, password phishing dialogs).",
+            "malware_types": [
+                "backdoor",
+                "remote-access-trojan",
+                "dropper"
+            ],
+            "is_family": true,
+            "aliases": [
+                "agent.dylib"
+            ],
+            "first_seen": "2026-10-26T00:00:00Z",
+            "architecture_execution_envs": [
+                "arm64"
+            ],
+            "implementation_languages": [
+                "c++",
+                "objective-c"
+            ],
+            "labels": [
+                "backdoor",
+                "remote-access-trojan",
+                "dropper"
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--16a1b662-f323-5881-971a-608b83704411",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "sha256: compress_template-0.4.6.tar.gz",
+            "description": "Malicious PyPI sdist compress-template 0.4.6",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = '83cc39dcf64fa413dd32ab66edf758c0d1381b8b162db0f3da1f524efa8d1ab7' OR file:hashes.MD5 = '0670494b06350861cd39d0dd97c9d8b8']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-05T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--e58b9473-ac99-5b7e-8aa0-266950d2b612",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "sha256: colorama/initialise.py",
+            "description": "Trojanized colorama/initialise.py (import-time hook with curl | bash one-liner; sdist fails to import, so it never runs)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = 'a94093f3eda5b0bbdf361c05564ddc019684cb4b7f6c3a5d8aad191756454cfd']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-05T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--1136a8df-087b-5e2e-83b4-4baed45e6628",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "sha256: test.bin",
+            "description": "Obfuscated arm64 Mach-O loader, first wave",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = '2646172219515a647256f2d9a508614984e8d8ada242a503e88fd2ff531ff0cd' OR file:hashes.MD5 = '0bb5c9fdde7e9cd05818a88550def305']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-05T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--0f174eed-a54f-566b-957f-fd84aaf44f7c",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "sha256: agent.dylib",
+            "description": "macOS WS Agent backdoor payload, first wave (decrypted from loader)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = 'ef92e794624c3ce909ce34ebd7f2277081fc58a7e28c9be092fcab39873df97e' OR file:hashes.MD5 = '89964a900c2a5c7529f464aa434c59b0']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-05T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--4ba731ca-01e7-5d3e-ac1b-f8f2a424a279",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "sha256: useful-tools",
+            "description": "Stage-1 shell script, second wave (curl + xattr -c + exec)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = '2869561d0cd3af91d15a35fa6bba2d72f585aab247e32c7a54cba844459ebad2' OR file:hashes.MD5 = '602ecfea72980cbf27adb8add4d56520']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-07T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--85315621-7cb8-552c-a22f-0b0e96b345e9",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "sha256: useful-tools.bin",
+            "description": "Obfuscated arm64 Mach-O loader, second wave",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = 'f43de835fd204f7a2c9d62a5f14f4de4d162556cd1a22b561056f43bff01a6e1' OR file:hashes.MD5 = '71ee4df4ce5077004e60d45416e23c6a']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-07T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--98867645-f7ad-5036-989d-d4b0b9f8bed3",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "sha256: agent.dylib",
+            "description": "macOS WS Agent backdoor payload, second wave (decrypted from loader)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = 'a48ec8ded384f554838e91e8daca26217383653b984ed1872a3acb3c74132b8b' OR file:hashes.MD5 = 'daf068caced589bd1b723126b75f091a']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-07T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--a0b0a158-5480-58a4-841b-11ecc2fd8d5c",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "sha256: 91db6179dc008b3a2b1a1c665845fbd63800b958d3e705938139479e551b3927",
+            "description": "Obfuscated loader, developer test build (same ZCH1 v2 container)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = '91db6179dc008b3a2b1a1c665845fbd63800b958d3e705938139479e551b3927' OR file:hashes.MD5 = '285454e3b16543cd3451495e2bb0bdd1']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-10-26T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--f3ae02f3-fb96-5d81-a7b2-d154d1520d4b",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "sha256: test_dylib.dylib",
+            "description": "Test payload (TestClass) decrypted from the October test build",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = '49e3fc2a844194cfac14f0135d9b98b04b541108705aedee5d64f3b7e257c9fd' OR file:hashes.MD5 = '19322f45442d236cb8fea19fad6aa2cf']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-10-26T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--6b073827-e7c2-51c8-a901-9d2e59fad434",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "ip:port: 196.251.122.187:5000",
+            "description": "C2 (WebSocket, Kestrel), endpoint /ws",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[network-traffic:dst_ref.type = 'ipv4-addr' AND network-traffic:dst_ref.value = '196.251.122.187' AND network-traffic:dst_port = 5000]",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-05T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--d74575b2-08a4-518e-a86b-3145981c3f5c",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "url: ws://196.251.122.187:5000/ws",
+            "description": "C2 WebSocket endpoint (GET /ws?a=<build_id>[&b=<session>]&c=<host_uuid>)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[url:value = 'ws://196.251.122.187:5000/ws']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-05T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--ed112841-bbc8-579e-a7e7-992f766d429b",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "ip: 91.92.33.5",
+            "description": "Stage-1 staging server (Apache, open directory)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[ipv4-addr:value = '91.92.33.5']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-05T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--94e97762-97fd-5cf1-b93d-d2289186cc70",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "url: http://91.92.33.5/test",
+            "description": "Stage-1 script, first wave",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[url:value = 'http://91.92.33.5/test']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-05T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--4bfbdc08-a4ec-5516-90de-7f644d3c94cd",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "url: http://91.92.33.5/test.bin",
+            "description": "Loader download, first wave",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[url:value = 'http://91.92.33.5/test.bin']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-05T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--d8e93781-4a93-54b4-b050-d672f3ea0321",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "url: http://91.92.33.5/useful-tools",
+            "description": "Stage-1 script, second wave",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[url:value = 'http://91.92.33.5/useful-tools']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-07T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--1dd458e3-7896-583e-a07b-6484b1588829",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "url: http://91.92.33.5/useful-tools.bin",
+            "description": "Loader download, second wave",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[url:value = 'http://91.92.33.5/useful-tools.bin']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-07T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--e3777596-9a26-5d46-b54e-8a7d046546f3",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "package: pypi:compress-template==0.4.6",
+            "description": "Malicious PyPI package (OSV MAL-2026-21158), modified copy of colorama",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[software:name = 'compress-template' AND software:version = '0.4.6']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-05T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--51b161b0-5158-5536-bf0d-074c5df2357f",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "build_id: d291cGxicHRmOHZ4MzR31XmkAkFzcOiWNQqSTeyc5m5Juvi4f1ElLKTnmZV4Eac",
+            "description": "Implant build_id, first wave (sent as a= in /ws handshake)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[url:value LIKE '%/ws?a=d291cGxicHRmOHZ4MzR31XmkAkFzcOiWNQqSTeyc5m5Juvi4f1ElLKTnmZV4Eac%']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-05T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--4dce4bc2-e17f-5018-8a72-d3e6a3aa3fa3",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "build_id: MmR6M3R2Nm9xdGUwdGNvagKnktUnMEggJ_978IHsrZ3CSff9f2cktsqmZZN3FQI",
+            "description": "Implant build_id, second wave (sent as a= in /ws handshake)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[url:value LIKE '%/ws?a=MmR6M3R2Nm9xdGUwdGNvagKnktUnMEggJ_978IHsrZ3CSff9f2cktsqmZZN3FQI%']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-07T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--ab651c5c-1e2c-5c79-8f0e-3a12b0ccc8d0",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "macOS WS Agent yara rules",
+            "description": "YARA detection rules for macOS WS Agent",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "rule MacOS_WSAgent_Payload_Dylib\n{\n    meta:\n        description = \"macOS arm64 'agent.dylib' WebSocket backdoor (payload decrypted from obfuscated loader reported by @L0Psec, Dec 2026)\"\n        author = \"Marc Rivero Lopez | @seifreed\"\n        date = \"2026-12-11\"\n        reference = \"https://medium.com/@seifreed/an-obfuscated-macos-backdoor-linked-to-a-malicious-pypi-package-bb9b4116e700\"\n        hash1 = \"ef92e794624c3ce909ce34ebd7f2277081fc58a7e28c9be092fcab39873df97e\"\n        hash2 = \"a48ec8ded384f554838e91e8daca26217383653b984ed1872a3acb3c74132b8b\"\n    strings:\n        $path  = \"/Server/Client/Agent/out/\" ascii\n        $ws1   = \"/ws?a=\" ascii\n        $ws2   = \"url: scheme must be ws:// or wss://\" ascii\n        $tls1  = \"server public key does not match pin\" ascii\n        $tls2  = \"N3wss12tls_stream_tE\" ascii\n        $tls3  = \"N3wss12tcp_stream_tE\" ascii\n        $dlg1  = \"DLGFieldSpec\" ascii\n        $dlg2  = \"DLGCall\" ascii\n        $od    = \"verifyPassword:error:\" ascii\n        $exp   = \"transport already running\" ascii\n        $rtti  = \"11transport_t17enqueue_operation\" ascii\n        $tls4  = \"unencrypted record after key exchange\" ascii\n        $ws3   = \"ws: ping payload too large\" ascii\n    condition:\n        (uint32(0) == 0xfeedfacf or uint32(0) == 0xbebafeca) and\n        ($path or 7 of them)\n}\n\nrule MacOS_WSAgent_Obfuscated_Loader\n{\n    meta:\n        description = \"Obfuscated arm64 Mach-O loader: dlsym as sole import, ChaCha20-encrypted zstd dylib, reflective in-memory loading\"\n        author = \"Marc Rivero Lopez | @seifreed\"\n        date = \"2026-12-11\"\n        reference = \"https://medium.com/@seifreed/an-obfuscated-macos-backdoor-linked-to-a-malicious-pypi-package-bb9b4116e700\"\n        hash1 = \"2646172219515a647256f2d9a508614984e8d8ada242a503e88fd2ff531ff0cd\"\n        hash2 = \"f43de835fd204f7a2c9d62a5f14f4de4d162556cd1a22b561056f43bff01a6e1\"\n        hash3 = \"91db6179dc008b3a2b1a1c665845fbd63800b958d3e705938139479e551b3927\"\n    strings:\n        // \"ZCH1\" container magic (u32 ver=2 follows). Bespoke to this loader;\n        // this is the anchor that keeps Rust/mimalloc napi-rs dylibs out.\n        $zch1   = \"ZCH1\" ascii\n        $chacha = \"expand 32-byte k\" ascii\n        $dlsym  = \"_dlsym\" ascii\n        $libsys = \"/usr/lib/libSystem.B.dylib\" ascii\n        $other1 = \"_malloc\" ascii\n        $other2 = \"_printf\" ascii\n        $other3 = \"_objc_msgSend\" ascii\n        $other4 = \"_dlopen\" ascii\n    condition:\n        uint32(0) == 0xfeedfacf and filesize < 3MB and\n        uint32(4) == 0x0100000c and\n        $zch1 and $chacha and $dlsym and $libsys and\n        none of ($other*)\n}\n\nrule MacOS_WSAgent_Comms_Stack\n{\n    meta:\n        description = \"Hand-written wss:: WebSocket + TLS 1.3 stack of the macOS WS Agent, keyed on the author's bespoke diagnostic strings. Survives build-path, command-layer and ws:// -> wss:// changes; also catches any reuse of this custom stack.\"\n        author = \"Marc Rivero Lopez | @seifreed\"\n        date = \"2026-12-11\"\n        reference = \"https://medium.com/@seifreed/an-obfuscated-macos-backdoor-linked-to-a-malicious-pypi-package-bb9b4116e700\"\n        hash1 = \"ef92e794624c3ce909ce34ebd7f2277081fc58a7e28c9be092fcab39873df97e\"\n        hash2 = \"a48ec8ded384f554838e91e8daca26217383653b984ed1872a3acb3c74132b8b\"\n    strings:\n        // Author-written error strings unique to this hand-rolled stack.\n        $t1 = \"no trust anchor configured (set pin_spki_sha256, verify_chain or insecure)\" ascii\n        $t2 = \"unencrypted record after key exchange\" ascii\n        $t3 = \"url: scheme must be ws:// or wss://\" ascii\n        $w1 = \"ws: ping payload too large\" ascii\n        $w2 = \"websocket is not connected\" ascii\n        $w3 = \"transport already running\" ascii\n        $w4 = \"http: bad Sec-WebSocket-Accept\" ascii\n        // RTTI of the transport/stream classes in the wss:: namespace.\n        $r1 = \"N3wss12tls_stream_tE\" ascii\n        $r2 = \"N3wss12tcp_stream_tE\" ascii\n        $r3 = \"11transport_t17enqueue_operation\" ascii\n    condition:\n        (uint32(0) == 0xfeedfacf or uint32(0) == 0xbebafeca) and\n        filesize < 5MB and\n        3 of them\n}\n",
+            "pattern_type": "yara",
+            "valid_from": "2026-12-11T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--d732083a-ae1c-5ae6-b3c5-5a2c8be5a62d",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "macOS WS Agent suricata rules",
+            "description": "SURICATA detection rules for macOS WS Agent",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "# macOS WS agent (agent.dylib) \u2014 C2 WebSocket handshake. Derived statically from the request builder (payload 0x1C918).\n# The implant sends exactly: Host, Upgrade, Connection, Sec-WebSocket-Key, Sec-WebSocket-Version (no User-Agent/Accept/Origin).\n# JA4H: ge11nn050000_7294863ad7d4_000000000000_000000000000\nalert http $HOME_NET any -> $EXTERNAL_NET any (msg:\"MALWARE macOS WS agent C2 WebSocket handshake (/ws?a=<build_id>&c=<hostuuid>)\"; flow:established,to_server; http.method; content:\"GET\"; http.uri; content:\"/ws?a=\"; startswith; fast_pattern; pcre:\"/^\\/ws\\?a=[A-Za-z0-9_-]{60,64}(?:&b=[^&]{1,128})?&c=(?:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})?(?:&|$)/\"; http.header_names; content:\"|0d 0a|Host|0d 0a|Upgrade|0d 0a|Connection|0d 0a|Sec-WebSocket-Key|0d 0a|Sec-WebSocket-Version|0d 0a 0d 0a|\"; bsize:73; flowbits:set,wsagent.handshake; metadata:author Marc Rivero Lopez | @seifreed, created_at 2026_12_11, sha256 2646172219515a647256f2d9a508614984e8d8ada242a503e88fd2ff531ff0cd, sha256 f43de835fd204f7a2c9d62a5f14f4de4d162556cd1a22b561056f43bff01a6e1, sha256 ef92e794624c3ce909ce34ebd7f2277081fc58a7e28c9be092fcab39873df97e, sha256 a48ec8ded384f554838e91e8daca26217383653b984ed1872a3acb3c74132b8b; reference:url,medium.com/@seifreed/an-obfuscated-macos-backdoor-linked-to-a-malicious-pypi-package-bb9b4116e700; classtype:trojan-activity; sid:3026121101; rev:3;)\nalert tcp $HOME_NET any -> 196.251.122.187 5000 (msg:\"MALWARE macOS WS agent known C2 196.251.122.187:5000\"; flow:established,to_server; content:\"GET /ws?a=\"; startswith; metadata:author Marc Rivero Lopez | @seifreed, created_at 2026_12_11, sha256 2646172219515a647256f2d9a508614984e8d8ada242a503e88fd2ff531ff0cd, sha256 f43de835fd204f7a2c9d62a5f14f4de4d162556cd1a22b561056f43bff01a6e1, sha256 ef92e794624c3ce909ce34ebd7f2277081fc58a7e28c9be092fcab39873df97e, sha256 a48ec8ded384f554838e91e8daca26217383653b984ed1872a3acb3c74132b8b; reference:url,medium.com/@seifreed/an-obfuscated-macos-backdoor-linked-to-a-malicious-pypi-package-bb9b4116e700; classtype:trojan-activity; sid:3026121102; rev:1;)\nalert http $HOME_NET any -> $EXTERNAL_NET any (msg:\"MALWARE macOS WS agent stage-1 download (useful-tools/test from 91.92.33.5)\"; flow:established,to_server; http.host; content:\"91.92.33.5\"; bsize:10; http.uri; pcre:\"/^\\/(?:test|useful-tools)(?:\\.bin)?$/\"; metadata:author Marc Rivero Lopez | @seifreed, created_at 2026_12_11, sha256 2646172219515a647256f2d9a508614984e8d8ada242a503e88fd2ff531ff0cd, sha256 f43de835fd204f7a2c9d62a5f14f4de4d162556cd1a22b561056f43bff01a6e1, sha256 ef92e794624c3ce909ce34ebd7f2277081fc58a7e28c9be092fcab39873df97e, sha256 a48ec8ded384f554838e91e8daca26217383653b984ed1872a3acb3c74132b8b; reference:url,medium.com/@seifreed/an-obfuscated-macos-backdoor-linked-to-a-malicious-pypi-package-bb9b4116e700; classtype:trojan-activity; sid:3026121103; rev:2;)\n# C2 -> implant command frame. Server frames are unmasked and the u16 opcode at offset 0 is encoded with a fixed, keyless mask,\n# so op N always starts the payload with 00 (0x100-2*N) (op 0 = 00 00, op 0x1B exec = 00 ca). Requires the implant handshake (sid 3026121101) on the same flow.\nalert websocket $EXTERNAL_NET any -> $HOME_NET any (msg:\"MALWARE macOS WS agent C2 command frame (encoded opcode)\"; flow:established,to_client; flowbits:isset,wsagent.handshake; websocket.opcode:binary; websocket.payload; content:\"|00|\"; startswith; pcre:\"/^\\x00[\\x00\\xca\\xcc\\xce\\xd0\\xd2\\xd4\\xd6\\xd8\\xda\\xdc\\xde\\xe0\\xe2\\xe4\\xe6\\xe8\\xea\\xec\\xee\\xf0\\xf2\\xf4\\xf6\\xf8\\xfa\\xfc\\xfe]/s\"; metadata:author Marc Rivero Lopez | @seifreed, created_at 2026_12_11, sha256 2646172219515a647256f2d9a508614984e8d8ada242a503e88fd2ff531ff0cd, sha256 f43de835fd204f7a2c9d62a5f14f4de4d162556cd1a22b561056f43bff01a6e1, sha256 ef92e794624c3ce909ce34ebd7f2277081fc58a7e28c9be092fcab39873df97e, sha256 a48ec8ded384f554838e91e8daca26217383653b984ed1872a3acb3c74132b8b; reference:url,medium.com/@seifreed/an-obfuscated-macos-backdoor-linked-to-a-malicious-pypi-package-bb9b4116e700; reference:url,medium.com/@seifreed/an-obfuscated-macos-backdoor-linked-to-a-malicious-pypi-package-bb9b4116e700; classtype:command-and-control; sid:3026121104; rev:1;)\n",
+            "pattern_type": "suricata",
+            "valid_from": "2026-12-11T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--8e0f6af4-8eda-55cf-a5a1-fade14c48709",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--16a1b662-f323-5881-971a-608b83704411",
+            "target_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--6b94cdf5-50d7-5970-8d41-209233c2f12f",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--e58b9473-ac99-5b7e-8aa0-266950d2b612",
+            "target_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--ef018d84-045b-5b0b-a432-6a50f09b21da",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--1136a8df-087b-5e2e-83b4-4baed45e6628",
+            "target_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--cd82a8ec-3308-5ba9-adab-b1a8c64512ac",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--0f174eed-a54f-566b-957f-fd84aaf44f7c",
+            "target_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--277ea6a7-538c-523b-b1c2-080173363a74",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--4ba731ca-01e7-5d3e-ac1b-f8f2a424a279",
+            "target_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--6becbc49-b28a-550f-8aed-b0676c528120",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--85315621-7cb8-552c-a22f-0b0e96b345e9",
+            "target_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--548f73f5-2de5-5f84-b02b-eb816d4a705c",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--98867645-f7ad-5036-989d-d4b0b9f8bed3",
+            "target_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--e27bc4f7-8824-58e2-b47a-800774c19a14",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--a0b0a158-5480-58a4-841b-11ecc2fd8d5c",
+            "target_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--0907404f-2e1b-5110-aa42-9986013e3e89",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--f3ae02f3-fb96-5d81-a7b2-d154d1520d4b",
+            "target_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--7d166e1e-42bf-5af6-8b30-d25c31bcbf11",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--6b073827-e7c2-51c8-a901-9d2e59fad434",
+            "target_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--37fa7b19-0302-5e98-9749-389a043fccaf",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--d74575b2-08a4-518e-a86b-3145981c3f5c",
+            "target_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--fa9621a7-a960-5e56-8671-64100d05717e",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--ed112841-bbc8-579e-a7e7-992f766d429b",
+            "target_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--5ae40de5-c235-5f07-8630-e6ee64094ad7",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--94e97762-97fd-5cf1-b93d-d2289186cc70",
+            "target_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--daae7c7b-1c46-5bb9-8f35-8400d139c823",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--4bfbdc08-a4ec-5516-90de-7f644d3c94cd",
+            "target_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--b01f9cdc-daa4-58e0-ac3b-d57cd583a5b2",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--d8e93781-4a93-54b4-b050-d672f3ea0321",
+            "target_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--e8fc5d87-1ffc-5179-93e2-e58895b1855d",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--1dd458e3-7896-583e-a07b-6484b1588829",
+            "target_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--4a0ad1ce-176e-5553-b015-888ddd8e2a8a",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--e3777596-9a26-5d46-b54e-8a7d046546f3",
+            "target_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--a09dda37-90b8-5f7c-b120-e2588fbd91ab",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--51b161b0-5158-5536-bf0d-074c5df2357f",
+            "target_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--29eb361d-1268-59cf-874e-9ca4de0a438a",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--4dce4bc2-e17f-5018-8a72-d3e6a3aa3fa3",
+            "target_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--e23f38f0-0887-517d-80d3-c6c10e24e6a5",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--ab651c5c-1e2c-5c79-8f0e-3a12b0ccc8d0",
+            "target_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--a157e83e-141d-54de-996f-9085dd679a65",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--d732083a-ae1c-5ae6-b3c5-5a2c8be5a62d",
+            "target_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--b30eeec9-85ed-5e04-8f66-c42d16ea9ad2",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "Supply Chain Compromise: Compromise Software Dependencies and Development Tools",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1195/001",
+                    "external_id": "T1195.001"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--c4f74e16-dc74-58fc-a7ef-3037b5c10b48",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "target_ref": "attack-pattern--b30eeec9-85ed-5e04-8f66-c42d16ea9ad2",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--efe65a55-70bb-5e35-bc79-55d85ede3210",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "User Execution: Malicious Library",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1204/005",
+                    "external_id": "T1204.005"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--8007b281-d172-57c6-9d0f-974ada18f92a",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "target_ref": "attack-pattern--efe65a55-70bb-5e35-bc79-55d85ede3210",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--8c9d0543-a080-5ccc-9231-f345ca3a3752",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "Command and Scripting Interpreter: Python",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1059/006",
+                    "external_id": "T1059.006"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--562c1f22-7e7c-59d6-9515-3a761a924380",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "target_ref": "attack-pattern--8c9d0543-a080-5ccc-9231-f345ca3a3752",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--b4c21a65-2c22-5e14-8752-3396027b394b",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "Command and Scripting Interpreter: Unix Shell",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1059/004",
+                    "external_id": "T1059.004"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--1996e5cd-a1e6-564b-9707-e6986f63e4ba",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "target_ref": "attack-pattern--b4c21a65-2c22-5e14-8752-3396027b394b",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--4969d9d2-0bb2-5d7f-ba72-1ac7a6b59952",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "Deobfuscate/Decode Files or Information",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1140",
+                    "external_id": "T1140"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--40ef73dc-f774-5a1c-a55f-a0a2ee4b2786",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "target_ref": "attack-pattern--4969d9d2-0bb2-5d7f-ba72-1ac7a6b59952",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--fdf78310-6cbf-5321-9679-f6c960e24d90",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "Ingress Tool Transfer",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1105",
+                    "external_id": "T1105"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--9286df3a-9fb2-538a-a911-61673134df50",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "target_ref": "attack-pattern--fdf78310-6cbf-5321-9679-f6c960e24d90",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--e754dc6b-01b2-50fa-839d-eca513a5c45b",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "Subvert Trust Controls: Gatekeeper Bypass",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1553/001",
+                    "external_id": "T1553.001"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--22a4ed44-4030-5b34-a966-7290e874c247",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "target_ref": "attack-pattern--e754dc6b-01b2-50fa-839d-eca513a5c45b",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--aa415eaa-6999-552f-968f-23837a17812d",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "File and Directory Permissions Modification: Linux and Mac File and Directory Permissions Modification",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1222/002",
+                    "external_id": "T1222.002"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--94e2a4a3-307c-5ed8-b728-ffc691fc8d14",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "target_ref": "attack-pattern--aa415eaa-6999-552f-968f-23837a17812d",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--7804f2d7-175b-5906-9f35-e05ad90a9f43",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "Obfuscated Files or Information",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1027",
+                    "external_id": "T1027"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--033b1f9d-502a-5883-bb5a-b95c41cfc5d3",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "target_ref": "attack-pattern--7804f2d7-175b-5906-9f35-e05ad90a9f43",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--fb8cb9ef-13b2-5788-84fe-b66d46c007bb",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "Obfuscated Files or Information: Encrypted/Encoded File",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1027/013",
+                    "external_id": "T1027.013"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--17efc8b5-0900-57fe-a0bd-c3895db1861c",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "target_ref": "attack-pattern--fb8cb9ef-13b2-5788-84fe-b66d46c007bb",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--30afb0e4-b9bd-5d66-86ad-c2f092ccfa2b",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "Reflective Code Loading",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1620",
+                    "external_id": "T1620"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--ee4e2ab6-7bd3-5963-8418-cb688382b6d4",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "target_ref": "attack-pattern--30afb0e4-b9bd-5d66-86ad-c2f092ccfa2b",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--fe8d8400-bb2c-58a6-971e-e34a876e0678",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "Hide Artifacts: Hidden Window",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1564/003",
+                    "external_id": "T1564.003"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--42fc2d4c-b875-53a0-a209-9f51c92b25bc",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "target_ref": "attack-pattern--fe8d8400-bb2c-58a6-971e-e34a876e0678",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--87fcbad0-7972-52d9-a8ff-1b6b5982581a",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "Native API",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1106",
+                    "external_id": "T1106"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--abb48477-26b3-5967-83aa-387941b4dd28",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "target_ref": "attack-pattern--87fcbad0-7972-52d9-a8ff-1b6b5982581a",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--b171ad0a-98e2-5f82-a5b2-5cef9d30b102",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "System Owner/User Discovery",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1033",
+                    "external_id": "T1033"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--c407b911-1aec-5d4d-8808-f5fdb63fd796",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "target_ref": "attack-pattern--b171ad0a-98e2-5f82-a5b2-5cef9d30b102",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--8c9e7caf-2f68-517f-83dc-fd59cdbe04e3",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "System Information Discovery",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1082",
+                    "external_id": "T1082"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--7a4c6cc6-4e5b-5e96-8c90-9efbb4a150d6",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "target_ref": "attack-pattern--8c9e7caf-2f68-517f-83dc-fd59cdbe04e3",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--12a8a04d-669d-5608-b602-87bbeafad385",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "File and Directory Discovery",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1083",
+                    "external_id": "T1083"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--18d62de9-5664-5140-b7b5-76a13954251b",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "target_ref": "attack-pattern--12a8a04d-669d-5608-b602-87bbeafad385",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--0c6d0777-3a59-5e9e-afcf-06c160fb1a6e",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "Input Capture: GUI Input Capture",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1056/002",
+                    "external_id": "T1056.002"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--41121462-ce6f-523f-b200-9683d5878cd4",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "target_ref": "attack-pattern--0c6d0777-3a59-5e9e-afcf-06c160fb1a6e",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--657675e9-b17d-5d15-b001-baa2e83f37ba",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "Data from Local System",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1005",
+                    "external_id": "T1005"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--144576c5-2e54-5b18-a860-f1ae1a9585ae",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "target_ref": "attack-pattern--657675e9-b17d-5d15-b001-baa2e83f37ba",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--7900f0cb-34ee-5c0b-b4c9-5ceb1842f440",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "Indicator Removal: File Deletion",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1070/004",
+                    "external_id": "T1070.004"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--3cee07fc-ac2a-58ea-a401-70af579565a3",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "target_ref": "attack-pattern--7900f0cb-34ee-5c0b-b4c9-5ceb1842f440",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--96915173-3f31-5b23-9291-b9e97464c346",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "Application Layer Protocol: Web Protocols",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1071/001",
+                    "external_id": "T1071.001"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--a2a20631-3a3a-582b-bf51-d9d63be740ee",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "target_ref": "attack-pattern--96915173-3f31-5b23-9291-b9e97464c346",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--ba6d0d1e-6ec9-5179-9939-93236b84e820",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "Non-Standard Port",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1571",
+                    "external_id": "T1571"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--d021f7d7-a66e-59bb-b375-0ba6985f6cf4",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "target_ref": "attack-pattern--ba6d0d1e-6ec9-5179-9939-93236b84e820",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--ef8e470d-7594-5cdd-ac9f-fcb4630c4425",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "Data Encoding: Non-Standard Encoding",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1132/002",
+                    "external_id": "T1132.002"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--cf7688b3-7c8c-549b-826f-2ff376b8a666",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "target_ref": "attack-pattern--ef8e470d-7594-5cdd-ac9f-fcb4630c4425",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--41b3b52b-88a3-54ca-9bab-ee64e6bbaa66",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "Exfiltration Over C2 Channel",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1041",
+                    "external_id": "T1041"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--54c6ea67-364d-54cf-9e15-574a9f5998aa",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+            "target_ref": "attack-pattern--41b3b52b-88a3-54ca-9bab-ee64e6bbaa66",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "note",
+            "spec_version": "2.1",
+            "id": "note--581a53a6-caed-5ce6-a302-9db7d7ed55e4",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "abstract": "Additional hunting artifacts",
+            "content": "- string: /Users/user/Documents/Server/Client/Agent/out/arm64/agent.dylib (Payload install name / build path)\n- string: ZCH1 (Encrypted payload container magic (version 2) in the loader)\n- ja4h: ge11nn050000_7294863ad7d4_000000000000_000000000000 (JA4H of the implant WebSocket handshake)",
+            "object_refs": [
+                "malware--1e850371-1019-5863-b49b-1adab8224f9f"
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "report",
+            "spec_version": "2.1",
+            "id": "report--020df422-4846-506c-8e5a-c7fc388e8c61",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-11T00:00:00.000Z",
+            "modified": "2026-12-11T00:00:00.000Z",
+            "name": "PyPI compress-template: obfuscated macOS loader and in-memory WebSocket backdoor (macOS WS Agent)",
+            "description": "The malicious PyPI package compress-template 0.4.6 (a trojanized copy of colorama) ships a modified colorama/initialise.py whose import-time hook would run a base64-encoded curl | bash one-liner on macOS and Linux. The published distribution, however, fails to import (an indentation error at colorama/initialise.py line 139), so the import-time hook never runs and execution was not observed from the package itself; the one-liner was extracted statically. That stage-1 script downloads an obfuscated arm64 Mach-O loader that decrypts a ChaCha20 + zstd \"ZCH1\" container and reflectively maps agent.dylib in memory. The backdoor talks to its C2 over a custom WebSocket protocol and provides file system access, file upload/exfiltration, process execution and operator-defined password-phishing dialogs validated against OpenDirectory. A second wave (useful-tools / useful-tools.bin) and an October 2026 test build of the same loader were also identified.",
+            "report_types": [
+                "malware",
+                "threat-report"
+            ],
+            "published": "2026-12-11T00:00:00Z",
+            "object_refs": [
+                "malware--1e850371-1019-5863-b49b-1adab8224f9f",
+                "indicator--16a1b662-f323-5881-971a-608b83704411",
+                "indicator--e58b9473-ac99-5b7e-8aa0-266950d2b612",
+                "indicator--1136a8df-087b-5e2e-83b4-4baed45e6628",
+                "indicator--0f174eed-a54f-566b-957f-fd84aaf44f7c",
+                "indicator--4ba731ca-01e7-5d3e-ac1b-f8f2a424a279",
+                "indicator--85315621-7cb8-552c-a22f-0b0e96b345e9",
+                "indicator--98867645-f7ad-5036-989d-d4b0b9f8bed3",
+                "indicator--a0b0a158-5480-58a4-841b-11ecc2fd8d5c",
+                "indicator--f3ae02f3-fb96-5d81-a7b2-d154d1520d4b",
+                "indicator--6b073827-e7c2-51c8-a901-9d2e59fad434",
+                "indicator--d74575b2-08a4-518e-a86b-3145981c3f5c",
+                "indicator--ed112841-bbc8-579e-a7e7-992f766d429b",
+                "indicator--94e97762-97fd-5cf1-b93d-d2289186cc70",
+                "indicator--4bfbdc08-a4ec-5516-90de-7f644d3c94cd",
+                "indicator--d8e93781-4a93-54b4-b050-d672f3ea0321",
+                "indicator--1dd458e3-7896-583e-a07b-6484b1588829",
+                "indicator--e3777596-9a26-5d46-b54e-8a7d046546f3",
+                "indicator--51b161b0-5158-5536-bf0d-074c5df2357f",
+                "indicator--4dce4bc2-e17f-5018-8a72-d3e6a3aa3fa3",
+                "indicator--ab651c5c-1e2c-5c79-8f0e-3a12b0ccc8d0",
+                "indicator--d732083a-ae1c-5ae6-b3c5-5a2c8be5a62d",
+                "relationship--8e0f6af4-8eda-55cf-a5a1-fade14c48709",
+                "relationship--6b94cdf5-50d7-5970-8d41-209233c2f12f",
+                "relationship--ef018d84-045b-5b0b-a432-6a50f09b21da",
+                "relationship--cd82a8ec-3308-5ba9-adab-b1a8c64512ac",
+                "relationship--277ea6a7-538c-523b-b1c2-080173363a74",
+                "relationship--6becbc49-b28a-550f-8aed-b0676c528120",
+                "relationship--548f73f5-2de5-5f84-b02b-eb816d4a705c",
+                "relationship--e27bc4f7-8824-58e2-b47a-800774c19a14",
+                "relationship--0907404f-2e1b-5110-aa42-9986013e3e89",
+                "relationship--7d166e1e-42bf-5af6-8b30-d25c31bcbf11",
+                "relationship--37fa7b19-0302-5e98-9749-389a043fccaf",
+                "relationship--fa9621a7-a960-5e56-8671-64100d05717e",
+                "relationship--5ae40de5-c235-5f07-8630-e6ee64094ad7",
+                "relationship--daae7c7b-1c46-5bb9-8f35-8400d139c823",
+                "relationship--b01f9cdc-daa4-58e0-ac3b-d57cd583a5b2",
+                "relationship--e8fc5d87-1ffc-5179-93e2-e58895b1855d",
+                "relationship--4a0ad1ce-176e-5553-b015-888ddd8e2a8a",
+                "relationship--a09dda37-90b8-5f7c-b120-e2588fbd91ab",
+                "relationship--29eb361d-1268-59cf-874e-9ca4de0a438a",
+                "relationship--e23f38f0-0887-517d-80d3-c6c10e24e6a5",
+                "relationship--a157e83e-141d-54de-996f-9085dd679a65",
+                "attack-pattern--b30eeec9-85ed-5e04-8f66-c42d16ea9ad2",
+                "relationship--c4f74e16-dc74-58fc-a7ef-3037b5c10b48",
+                "attack-pattern--efe65a55-70bb-5e35-bc79-55d85ede3210",
+                "relationship--8007b281-d172-57c6-9d0f-974ada18f92a",
+                "attack-pattern--8c9d0543-a080-5ccc-9231-f345ca3a3752",
+                "relationship--562c1f22-7e7c-59d6-9515-3a761a924380",
+                "attack-pattern--b4c21a65-2c22-5e14-8752-3396027b394b",
+                "relationship--1996e5cd-a1e6-564b-9707-e6986f63e4ba",
+                "attack-pattern--4969d9d2-0bb2-5d7f-ba72-1ac7a6b59952",
+                "relationship--40ef73dc-f774-5a1c-a55f-a0a2ee4b2786",
+                "attack-pattern--fdf78310-6cbf-5321-9679-f6c960e24d90",
+                "relationship--9286df3a-9fb2-538a-a911-61673134df50",
+                "attack-pattern--e754dc6b-01b2-50fa-839d-eca513a5c45b",
+                "relationship--22a4ed44-4030-5b34-a966-7290e874c247",
+                "attack-pattern--aa415eaa-6999-552f-968f-23837a17812d",
+                "relationship--94e2a4a3-307c-5ed8-b728-ffc691fc8d14",
+                "attack-pattern--7804f2d7-175b-5906-9f35-e05ad90a9f43",
+                "relationship--033b1f9d-502a-5883-bb5a-b95c41cfc5d3",
+                "attack-pattern--fb8cb9ef-13b2-5788-84fe-b66d46c007bb",
+                "relationship--17efc8b5-0900-57fe-a0bd-c3895db1861c",
+                "attack-pattern--30afb0e4-b9bd-5d66-86ad-c2f092ccfa2b",
+                "relationship--ee4e2ab6-7bd3-5963-8418-cb688382b6d4",
+                "attack-pattern--fe8d8400-bb2c-58a6-971e-e34a876e0678",
+                "relationship--42fc2d4c-b875-53a0-a209-9f51c92b25bc",
+                "attack-pattern--87fcbad0-7972-52d9-a8ff-1b6b5982581a",
+                "relationship--abb48477-26b3-5967-83aa-387941b4dd28",
+                "attack-pattern--b171ad0a-98e2-5f82-a5b2-5cef9d30b102",
+                "relationship--c407b911-1aec-5d4d-8808-f5fdb63fd796",
+                "attack-pattern--8c9e7caf-2f68-517f-83dc-fd59cdbe04e3",
+                "relationship--7a4c6cc6-4e5b-5e96-8c90-9efbb4a150d6",
+                "attack-pattern--12a8a04d-669d-5608-b602-87bbeafad385",
+                "relationship--18d62de9-5664-5140-b7b5-76a13954251b",
+                "attack-pattern--0c6d0777-3a59-5e9e-afcf-06c160fb1a6e",
+                "relationship--41121462-ce6f-523f-b200-9683d5878cd4",
+                "attack-pattern--657675e9-b17d-5d15-b001-baa2e83f37ba",
+                "relationship--144576c5-2e54-5b18-a860-f1ae1a9585ae",
+                "attack-pattern--7900f0cb-34ee-5c0b-b4c9-5ceb1842f440",
+                "relationship--3cee07fc-ac2a-58ea-a401-70af579565a3",
+                "attack-pattern--96915173-3f31-5b23-9291-b9e97464c346",
+                "relationship--a2a20631-3a3a-582b-bf51-d9d63be740ee",
+                "attack-pattern--ba6d0d1e-6ec9-5179-9939-93236b84e820",
+                "relationship--d021f7d7-a66e-59bb-b375-0ba6985f6cf4",
+                "attack-pattern--ef8e470d-7594-5cdd-ac9f-fcb4630c4425",
+                "relationship--cf7688b3-7c8c-549b-826f-2ff376b8a666",
+                "attack-pattern--41b3b52b-88a3-54ca-9bab-ee64e6bbaa66",
+                "relationship--54c6ea67-364d-54cf-9e15-574a9f5998aa",
+                "note--581a53a6-caed-5ce6-a302-9db7d7ed55e4"
+            ],
+            "external_references": [
+                {
+                    "source_name": "article",
+                    "url": "https://medium.com/@seifreed/an-obfuscated-macos-backdoor-linked-to-a-malicious-pypi-package-bb9b4116e700"
+                },
+                {
+                    "source_name": "reference",
+                    "url": "https://x.com/L0Psec/status/2130775650965377029"
+                },
+                {
+                    "source_name": "reference",
+                    "url": "https://osv.dev/vulnerability/MAL-2026-21158"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        }
+    ]
+}
