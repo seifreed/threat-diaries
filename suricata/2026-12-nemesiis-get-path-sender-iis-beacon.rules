@@ -1,0 +1,10 @@
+# Suricata rules - NemesIIS get_path_sender / IisHelper IIS beacon
+# Author: Marc Rivero Lopez | @seifreed
+# The beacon runs over a raw-socket SChannel TLS client, so the HTTP "health check" is not visible on the wire;
+# detection on the network is the TLS SNI of the disposable Cloudflare quick-tunnel (IOC, perishable).
+# The cleartext HTTP rule is a defensive fallback in case the disguise is ever sent unencrypted
+# (e.g. a misconfigured/relay hop), and to catch sandbox/test traffic.
+
+alert tls $HOME_NET any -> $EXTERNAL_NET any (msg:"NemesIIS get_path_sender beacon - C2 trycloudflare quick-tunnel SNI"; flow:established,to_server; tls.sni; content:"maximize-advertisers-lamp-along.trycloudflare.com"; bsize:49; classtype:command-and-control; reference:url,medium.com/@seifreed/nemesiis-diaries-inside-the-iishelper-beacon-d46221911aef; metadata:author Marc Rivero Lopez | @seifreed, created_at 2026_12_12, sha256 af594248116738e5f9ec3f01190d616cf6934cd6ac75acc0ad52e4fffa09294b; sid:3026121201; rev:1;)
+
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"NemesIIS get_path_sender beacon - health-check HTTP disguise (cleartext fallback)"; flow:established,to_server; http.method; content:"GET"; http.uri; content:"/?status=ok"; bsize:11; http.user_agent; content:"local-health-check/1.0"; bsize:22; classtype:command-and-control; reference:url,medium.com/@seifreed/nemesiis-diaries-inside-the-iishelper-beacon-d46221911aef; metadata:author Marc Rivero Lopez | @seifreed, created_at 2026_12_12, sha256 af594248116738e5f9ec3f01190d616cf6934cd6ac75acc0ad52e4fffa09294b; sid:3026121202; rev:1;)

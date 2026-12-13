@@ -1,0 +1,199 @@
+{
+  "name": "IisHelper: native IIS reconnaissance and a fixed HTTPS request",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "A Windows DLL surfaced under the #NemesIIS hashtag. It is a native x86 payload behind minimal .NET metadata (a single empty managed class, which shifts automated classification toward MSIL), executed via rundll32 by ordinal #1. It reads selected IIS configuration fields referenced by a quoted -h command-line argument (physicalPath/name/bindingInformation, falling back to %SystemDrive%\\\\inetpub\\\\wwwroot) and the current account and token privileges, writing them to a local report in %TEMP%. Separately, it attempts a fixed 113-byte HTTPS request (GET /?status=ok, User-Agent local-health-check/1.0) over Windows SChannel to a disposable Cloudflare quick-tunnel; the request carries none of the collected fields and the handshake disables automatic server-certificate-chain validation. Error/log strings mix English and Indonesian (connect gagal, recv saat ... gagal), a linguistic hint about the author rather than an identification. Its relationship to CVE-2026-142748 is not established: the hashtag and its absence from a particular public IOC set do not resolve whether that vulnerability delivered it. The broader documented post-exploitation kit seen on servers compromised via that CVE (Mallox, infostealer, Nim implant, Cobalt Strike, revsocks, Nitol, GodPotato, webshells) is kept here as context only.\n\nAuthor: Marc Rivero Lopez | @seifreed. Article: https://medium.com/@seifreed/nemesiis-diaries-inside-the-iishelper-beacon-d46221911aef",
+  "filters": {
+    "platforms": [
+      "Windows"
+    ]
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1218.011",
+      "tactic": "stealth",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "Executed as rundll32.exe \"<dll>\",#1 (export ordinal 1 = _Entry@16); also cmd /C rundll32",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1218/011"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1036",
+      "tactic": "stealth",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "Minimal managed .NET metadata over native code; fake version info (product 'IIS Helper', company 'Contoso Ltd.'). Shifts automated classification to MSIL",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1036"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1027",
+      "tactic": "stealth",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "Native x86 payload wrapped in a managed shell so decompilers/auto-analysis see only an empty class",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1027"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1083",
+      "tactic": "discovery",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "Reads an IIS config file referenced by a quoted -h command-line argument and extracts physicalPath/name/bindingInformation by string match; falls back to %SystemDrive%\\inetpub\\wwwroot",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1083"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1082",
+      "tactic": "discovery",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "SystemDrive via GetEnvironmentVariableA; composes default web root",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1082"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1033",
+      "tactic": "discovery",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "GetUserNameA plus token-privilege enumeration (OpenProcessToken, GetTokenInformation(TokenPrivileges), LookupPrivilegeNameA); in an IIS AppPool this surfaces SeImpersonatePrivilege ENABLED (Potato privesc precondition), logged not exploited",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1033"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1071.001",
+      "tactic": "command-and-control",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "Fixed 113-byte request GET /?status=ok, UA local-health-check/1.0, Host 127.0.0.1; carries none of the local recon",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1071/001"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1573.002",
+      "tactic": "command-and-control",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "Raw-socket HTTPS client over Windows SChannel/SSPI (TLS); SCHANNEL_CRED flags disable automatic server-cert-chain validation (0x18), no manual validation found",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1573/002"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1572",
+      "tactic": "command-and-control",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "C2 fronted by a disposable Cloudflare quick-tunnel (*.trycloudflare.com)",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1572"
+        }
+      ]
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ffffff",
+      "#e60d0d"
+    ],
+    "minValue": 0,
+    "maxValue": 1
+  },
+  "legendItems": [
+    {
+      "label": "Observed in this campaign",
+      "color": "#e60d0d"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "author",
+      "value": "Marc Rivero Lopez | @seifreed"
+    },
+    {
+      "name": "article",
+      "value": "https://medium.com/@seifreed/nemesiis-diaries-inside-the-iishelper-beacon-d46221911aef"
+    },
+    {
+      "name": "date",
+      "value": "2026-12-12"
+    }
+  ],
+  "links": [
+    {
+      "label": "Article",
+      "url": "https://medium.com/@seifreed/nemesiis-diaries-inside-the-iishelper-beacon-d46221911aef"
+    }
+  ],
+  "showTacticRowBackground": true,
+  "tacticRowBackground": "#dddddd",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false,
+  "selectVisibleTechniques": false
+}

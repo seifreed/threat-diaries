@@ -1,0 +1,16 @@
+type,value,description,first_seen,source
+sha256,af594248116738e5f9ec3f01190d616cf6934cd6ac75acc0ad52e4fffa09294b,Native IIS recon/beacon (seed) [get_path_sender_v2-1796316699032-x86.dll / IisHelper.dll],2026-12-03,https://medium.com/@seifreed/nemesiis-diaries-inside-the-iishelper-beacon-d46221911aef
+sha256,dee22e20c4bb5e4c76c288a85b37c419fb4f79f4af29df181b42155179241f2a,AES-encrypted container / execution parent of the seed [af5942481167.zip],2026-12-11,https://medium.com/@seifreed/nemesiis-diaries-inside-the-iishelper-beacon-d46221911aef
+imphash,517d6c1a0ceae96085f8a24f25430490,Seed import hash,2026-12-03,https://medium.com/@seifreed/nemesiis-diaries-inside-the-iishelper-beacon-d46221911aef
+vhash,115056655d15156048z4cfz9dzf6z1,Seed VT structural vhash (VT search returns only this sample -> unique/low-prevalence build),2026-12-03,https://medium.com/@seifreed/nemesiis-diaries-inside-the-iishelper-beacon-d46221911aef
+ssdeep,3072:2A2Gqc7YpX0N7huBw3OWKamiXK41/+/2lLz14MThq51:2A9o0N78hWFBXu2lLbT051,Seed ssdeep (clustering),2026-12-03,https://medium.com/@seifreed/nemesiis-diaries-inside-the-iishelper-beacon-d46221911aef
+tlsh,T12FD37C05B480C476E4BE1A3D4534DA752F7E7870DB606DDB63C81A7EAE342C09E39A27,Seed TLSH (clustering),2026-12-03,https://medium.com/@seifreed/nemesiis-diaries-inside-the-iishelper-beacon-d46221911aef
+domain,maximize-advertisers-lamp-along.trycloudflare.com,"C2 (disposable Cloudflare quick-tunnel), TLS/443",2026-12-03,https://medium.com/@seifreed/nemesiis-diaries-inside-the-iishelper-beacon-d46221911aef
+ip,104.16.230.132,"Cloudflare edge fronting the tunnel (shared infra, historical observable, not actionable)",2026-12-03,https://medium.com/@seifreed/nemesiis-diaries-inside-the-iishelper-beacon-d46221911aef
+ip,104.16.231.132,"Cloudflare edge fronting the tunnel (shared infra, historical observable, not actionable)",2026-12-03,https://medium.com/@seifreed/nemesiis-diaries-inside-the-iishelper-beacon-d46221911aef
+filename,get_path_sender_result.txt,Result file written to %TEMP%,2026-12-03,https://medium.com/@seifreed/nemesiis-diaries-inside-the-iishelper-beacon-d46221911aef
+filename,get_path_senderlog,Log file written to %TEMP%,2026-12-03,https://medium.com/@seifreed/nemesiis-diaries-inside-the-iishelper-beacon-d46221911aef
+filename,n6ynna.exe,Observed drop path C:\Windows\n6ynna.exe,2026-12-03,https://medium.com/@seifreed/nemesiis-diaries-inside-the-iishelper-beacon-d46221911aef
+user_agent,local-health-check/1.0,Beacon User-Agent (health-check disguise),2026-12-03,https://medium.com/@seifreed/nemesiis-diaries-inside-the-iishelper-beacon-d46221911aef
+string,SendHealthHttp,Internal beacon function name,2026-12-03,https://medium.com/@seifreed/nemesiis-diaries-inside-the-iishelper-beacon-d46221911aef
+string,get_path_sender,Tool internal name / build naming,2026-12-03,https://medium.com/@seifreed/nemesiis-diaries-inside-the-iishelper-beacon-d46221911aef

@@ -1,0 +1,753 @@
+{
+    "type": "bundle",
+    "id": "bundle--6322ff6a-0e86-5e24-bde4-a6fe413839d9",
+    "objects": [
+        {
+            "type": "marking-definition",
+            "spec_version": "2.1",
+            "id": "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9",
+            "created": "2017-01-20T00:00:00.000Z",
+            "definition_type": "tlp",
+            "name": "TLP:WHITE",
+            "definition": {
+                "tlp": "white"
+            }
+        },
+        {
+            "type": "identity",
+            "spec_version": "2.1",
+            "id": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "name": "Marc Rivero Lopez | @seifreed",
+            "identity_class": "individual"
+        },
+        {
+            "type": "malware",
+            "spec_version": "2.1",
+            "id": "malware--981ba0df-88ce-54a1-a33a-0fce96aab001",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "name": "get_path_sender / IisHelper",
+            "description": "Native Win32 x86 IIS reconnaissance beacon, shipped as a PE that also carries an empty .NET managed class as minimal metadata (shifts automated classification toward MSIL). Executed via rundll32 ordinal #1 (also observed renamed to C:\\\\Windows\\\\n6ynna.exe). Collects IIS web-root/physical-path and user/token data and beacons over a raw-socket SChannel TLS channel to a Cloudflare quick-tunnel using an HTTP \"health check\" disguise.",
+            "malware_types": [
+                "trojan",
+                "reconnaissance"
+            ],
+            "is_family": true,
+            "aliases": [
+                "Ravartar (ReversingLabs)",
+                "Shrike/Astra C2 toolset (community tag)"
+            ],
+            "first_seen": "2026-12-03T00:00:00Z",
+            "architecture_execution_envs": [
+                "x86"
+            ],
+            "implementation_languages": [
+                "c++",
+                "objective-c"
+            ],
+            "labels": [
+                "trojan",
+                "reconnaissance"
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--657cf240-5782-54d4-a15b-47e0257e2121",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "name": "sha256: get_path_sender_v2-1796316699032-x86.dll / IisHelper.dll",
+            "description": "Native IIS recon/beacon (seed)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = 'af594248116738e5f9ec3f01190d616cf6934cd6ac75acc0ad52e4fffa09294b']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-03T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--2c520826-966e-5fae-a0a9-ab99518e800d",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "name": "sha256: af5942481167.zip",
+            "description": "AES-encrypted container / execution parent of the seed",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = 'dee22e20c4bb5e4c76c288a85b37c419fb4f79f4af29df181b42155179241f2a']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-11T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--1158b75c-9325-588f-9356-886997d889c8",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "name": "imphash: 517d6c1a0ceae96085f8a24f25430490",
+            "description": "Seed import hash",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.IMPHASH = '517d6c1a0ceae96085f8a24f25430490']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-03T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--0aaa5596-1bb5-59d0-944f-aae3f8b797a7",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "name": "ssdeep: 3072:2A2Gqc7YpX0N7huBw3OWKamiXK41/+/2lLz14MThq51:2A9o0N78hWFBXu2lLbT051",
+            "description": "Seed ssdeep (clustering)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.SSDEEP = '3072:2A2Gqc7YpX0N7huBw3OWKamiXK41/+/2lLz14MThq51:2A9o0N78hWFBXu2lLbT051']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-03T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--ce6862c1-9e64-52fd-9323-3b8af6cd061d",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "name": "tlsh: T12FD37C05B480C476E4BE1A3D4534DA752F7E7870DB606DDB63C81A7EAE342C09E39A27",
+            "description": "Seed TLSH (clustering)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.TLSH = 'T12FD37C05B480C476E4BE1A3D4534DA752F7E7870DB606DDB63C81A7EAE342C09E39A27']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-03T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--4316cab5-09a9-50d5-9c2a-c96a2cfbe423",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "name": "domain: maximize-advertisers-lamp-along.trycloudflare.com",
+            "description": "C2 (disposable Cloudflare quick-tunnel), TLS/443",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[domain-name:value = 'maximize-advertisers-lamp-along.trycloudflare.com']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-03T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--2d7aed78-3f72-5c60-8368-9c1a0ca3f3e0",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "name": "user_agent: local-health-check/1.0",
+            "description": "Beacon User-Agent (health-check disguise)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[network-traffic:extensions.'http-request-ext'.request_header.'User-Agent' = 'local-health-check/1.0']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-03T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--5f1998a1-4966-54b3-ad54-fd8f3bbfa243",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "name": "get_path_sender / IisHelper yara rules",
+            "description": "YARA detection rules for get_path_sender / IisHelper",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "import \"pe\"\nimport \"dotnet\"\n\nrule Win_NemesIIS_GetPathSender_IisHelper\n{\n    meta:\n        description = \"NemesIIS-tagged native IIS recon/beacon tool (get_path_sender / IisHelper, RL: Win32.Trojan.Ravartar) behind minimal .NET metadata (a single empty managed class); a raw-socket SChannel TLS 'health-check' request to a Cloudflare quick-tunnel. Run via rundll32 ordinal #1.\"\n        author = \"Marc Rivero Lopez | @seifreed\"\n        date = \"2026-12-12\"\n        reference = \"https://medium.com/@seifreed/nemesiis-diaries-inside-the-iishelper-beacon-d46221911aef\"\n        hash1 = \"af594248116738e5f9ec3f01190d616cf6934cd6ac75acc0ad52e4fffa09294b\"\n        imphash = \"517d6c1a0ceae96085f8a24f25430490\"\n    strings:\n        $n1 = \"get_path_sender\" ascii\n        $n2 = \"SendHealthHttp\" ascii\n        $n3 = \"IIS Helper Module\" wide\n        $ua = \"local-health-check/1.0\" ascii\n        $h1 = \"GET /?status=ok HTTP/1.1\" ascii\n        $id1 = \"recv saat\" ascii\n        $id2 = \"gagal le=%d\" ascii\n        $lg1 = \"Worker sudah jalan, skip duplikat\" ascii\n        $lg2 = \"Entry dipanggil\" ascii\n        $lg3 = \"health endpoint response kosong\" ascii\n        $p1 = \"physicalPath\" ascii\n        $p2 = \"\\\\inetpub\\\\wwwroot\" ascii\n    condition:\n        uint16(0) == 0x5A4D\n        and filesize < 2MB\n        and (\n            pe.imphash() == \"517d6c1a0ceae96085f8a24f25430490\"\n            or any of ($lg1, $lg2, $lg3)\n            or 3 of ($n1, $n2, $n3, $ua, $h1, $id1, $id2, $p1, $p2)\n        )\n}\n\nrule MSIL_Decoy_Over_Native_SChannel_Beacon\n{\n    meta:\n        description = \"Heuristic: a PE marked as .NET whose real payload is native code (an empty managed class body) that natively imports raw WS2_32 sockets + Secur32/SChannel for a raw-socket TLS client. Generalizes the NemesIIS get_path_sender / IisHelper evasion pattern; may also catch unrelated tools using the same minimal-.NET-metadata-over-native shape. Validate against goodware before deploying (mixed-mode C++/CLI can resemble this).\"\n        author = \"Marc Rivero Lopez | @seifreed\"\n        date = \"2026-12-12\"\n        reference = \"https://medium.com/@seifreed/nemesiis-diaries-inside-the-iishelper-beacon-d46221911aef\"\n        hash1 = \"af594248116738e5f9ec3f01190d616cf6934cd6ac75acc0ad52e4fffa09294b\"\n    condition:\n        uint16(0) == 0x5A4D\n        and filesize < 5MB\n        and dotnet.is_dotnet\n        and dotnet.number_of_user_strings <= 2\n        and pe.imports(\"WS2_32.dll\", \"socket\")\n        and pe.imports(\"WS2_32.dll\", \"send\")\n        and pe.imports(\"Secur32.dll\", \"InitializeSecurityContextA\")\n}\n",
+            "pattern_type": "yara",
+            "valid_from": "2026-12-12T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--8f80dada-0762-585e-96db-310232e4029c",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "name": "get_path_sender / IisHelper suricata rules",
+            "description": "SURICATA detection rules for get_path_sender / IisHelper",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "# Suricata rules - NemesIIS get_path_sender / IisHelper IIS beacon\n# Author: Marc Rivero Lopez | @seifreed\n# The beacon runs over a raw-socket SChannel TLS client, so the HTTP \"health check\" is not visible on the wire;\n# detection on the network is the TLS SNI of the disposable Cloudflare quick-tunnel (IOC, perishable).\n# The cleartext HTTP rule is a defensive fallback in case the disguise is ever sent unencrypted\n# (e.g. a misconfigured/relay hop), and to catch sandbox/test traffic.\n\nalert tls $HOME_NET any -> $EXTERNAL_NET any (msg:\"NemesIIS get_path_sender beacon - C2 trycloudflare quick-tunnel SNI\"; flow:established,to_server; tls.sni; content:\"maximize-advertisers-lamp-along.trycloudflare.com\"; bsize:49; classtype:command-and-control; reference:url,medium.com/@seifreed/nemesiis-diaries-inside-the-iishelper-beacon-d46221911aef; metadata:author Marc Rivero Lopez | @seifreed, created_at 2026_12_12, sha256 af594248116738e5f9ec3f01190d616cf6934cd6ac75acc0ad52e4fffa09294b; sid:3026121201; rev:1;)\n\nalert http $HOME_NET any -> $EXTERNAL_NET any (msg:\"NemesIIS get_path_sender beacon - health-check HTTP disguise (cleartext fallback)\"; flow:established,to_server; http.method; content:\"GET\"; http.uri; content:\"/?status=ok\"; bsize:11; http.user_agent; content:\"local-health-check/1.0\"; bsize:22; classtype:command-and-control; reference:url,medium.com/@seifreed/nemesiis-diaries-inside-the-iishelper-beacon-d46221911aef; metadata:author Marc Rivero Lopez | @seifreed, created_at 2026_12_12, sha256 af594248116738e5f9ec3f01190d616cf6934cd6ac75acc0ad52e4fffa09294b; sid:3026121202; rev:1;)\n",
+            "pattern_type": "suricata",
+            "valid_from": "2026-12-12T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--065b49c4-4573-58d3-8a50-7fe657c0f434",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--657cf240-5782-54d4-a15b-47e0257e2121",
+            "target_ref": "malware--981ba0df-88ce-54a1-a33a-0fce96aab001",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--287af304-8f84-514c-9972-a08fb1d12bd8",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--2c520826-966e-5fae-a0a9-ab99518e800d",
+            "target_ref": "malware--981ba0df-88ce-54a1-a33a-0fce96aab001",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--e77af4ee-9974-5649-8470-fde199889a0f",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--1158b75c-9325-588f-9356-886997d889c8",
+            "target_ref": "malware--981ba0df-88ce-54a1-a33a-0fce96aab001",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--d4bcba15-ef31-5875-8780-c842d748853b",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--0aaa5596-1bb5-59d0-944f-aae3f8b797a7",
+            "target_ref": "malware--981ba0df-88ce-54a1-a33a-0fce96aab001",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--95bf2030-337d-5c2d-88f4-732f87b2ffa5",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--ce6862c1-9e64-52fd-9323-3b8af6cd061d",
+            "target_ref": "malware--981ba0df-88ce-54a1-a33a-0fce96aab001",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--ef6eb3f7-4aec-52bc-ab25-d59291870075",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--4316cab5-09a9-50d5-9c2a-c96a2cfbe423",
+            "target_ref": "malware--981ba0df-88ce-54a1-a33a-0fce96aab001",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--5c7b0df6-cfb7-57da-a8e4-2c62fc87736a",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--2d7aed78-3f72-5c60-8368-9c1a0ca3f3e0",
+            "target_ref": "malware--981ba0df-88ce-54a1-a33a-0fce96aab001",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--5cfd7fad-816f-5163-b4f9-b711add135d4",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--5f1998a1-4966-54b3-ad54-fd8f3bbfa243",
+            "target_ref": "malware--981ba0df-88ce-54a1-a33a-0fce96aab001",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--3fb4291b-fee5-5691-b413-b24575b1db7f",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--8f80dada-0762-585e-96db-310232e4029c",
+            "target_ref": "malware--981ba0df-88ce-54a1-a33a-0fce96aab001",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--c82e78be-ad4a-5ce0-a885-2f21133052d8",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "name": "System Binary Proxy Execution: Rundll32",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1218/011",
+                    "external_id": "T1218.011"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--a946b3dc-ee8e-52a2-8f03-6dfcbac04282",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--981ba0df-88ce-54a1-a33a-0fce96aab001",
+            "target_ref": "attack-pattern--c82e78be-ad4a-5ce0-a885-2f21133052d8",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--31d7eee1-d8da-5472-a741-eaeee08ac717",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "name": "Masquerading",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1036",
+                    "external_id": "T1036"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--bea7a571-f223-51b2-8598-247c853facb4",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--981ba0df-88ce-54a1-a33a-0fce96aab001",
+            "target_ref": "attack-pattern--31d7eee1-d8da-5472-a741-eaeee08ac717",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--7804f2d7-175b-5906-9f35-e05ad90a9f43",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "name": "Obfuscated Files or Information",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1027",
+                    "external_id": "T1027"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--6c3fb5a2-56c0-5cd2-a3c8-789bf1d6baa8",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--981ba0df-88ce-54a1-a33a-0fce96aab001",
+            "target_ref": "attack-pattern--7804f2d7-175b-5906-9f35-e05ad90a9f43",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--12a8a04d-669d-5608-b602-87bbeafad385",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "name": "File and Directory Discovery",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1083",
+                    "external_id": "T1083"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--592c56f9-ea36-5561-9a7b-388eb6ceae49",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--981ba0df-88ce-54a1-a33a-0fce96aab001",
+            "target_ref": "attack-pattern--12a8a04d-669d-5608-b602-87bbeafad385",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--8c9e7caf-2f68-517f-83dc-fd59cdbe04e3",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "name": "System Information Discovery",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1082",
+                    "external_id": "T1082"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--78bc0698-6a0f-5260-ad72-c92ff6ce1eca",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--981ba0df-88ce-54a1-a33a-0fce96aab001",
+            "target_ref": "attack-pattern--8c9e7caf-2f68-517f-83dc-fd59cdbe04e3",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--b171ad0a-98e2-5f82-a5b2-5cef9d30b102",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "name": "System Owner/User Discovery",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1033",
+                    "external_id": "T1033"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--6e10931a-d5fe-5024-b06e-e30ecef70b54",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--981ba0df-88ce-54a1-a33a-0fce96aab001",
+            "target_ref": "attack-pattern--b171ad0a-98e2-5f82-a5b2-5cef9d30b102",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--96915173-3f31-5b23-9291-b9e97464c346",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "name": "Application Layer Protocol: Web Protocols",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1071/001",
+                    "external_id": "T1071.001"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--473b62b6-0550-5e90-8bb7-86609773f05e",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--981ba0df-88ce-54a1-a33a-0fce96aab001",
+            "target_ref": "attack-pattern--96915173-3f31-5b23-9291-b9e97464c346",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--a5f2e6fe-abf8-513e-9aec-6717ea03e6c6",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "name": "Encrypted Channel: Asymmetric Cryptography",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1573/002",
+                    "external_id": "T1573.002"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--f3b0d1e4-6cb0-5c8c-b249-fdc32241846f",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--981ba0df-88ce-54a1-a33a-0fce96aab001",
+            "target_ref": "attack-pattern--a5f2e6fe-abf8-513e-9aec-6717ea03e6c6",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--e444ee7e-99da-5104-8c68-a35eaa3f4dfc",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "name": "Protocol Tunneling",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1572",
+                    "external_id": "T1572"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--443b0062-42cf-5287-bb6d-1524b705d989",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--981ba0df-88ce-54a1-a33a-0fce96aab001",
+            "target_ref": "attack-pattern--e444ee7e-99da-5104-8c68-a35eaa3f4dfc",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "note",
+            "spec_version": "2.1",
+            "id": "note--7f4a02ff-abc4-5568-9a68-232764f4d963",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "abstract": "Additional hunting artifacts",
+            "content": "- vhash: 115056655d15156048z4cfz9dzf6z1 (Seed VT structural vhash (VT search returns only this sample -> unique/low-prevalence build))\n- ip: 104.16.230.132 (Cloudflare edge fronting the tunnel (shared infra, historical observable, not actionable))\n- ip: 104.16.231.132 (Cloudflare edge fronting the tunnel (shared infra, historical observable, not actionable))\n- filename: get_path_sender_result.txt (Result file written to %TEMP%)\n- filename: get_path_senderlog (Log file written to %TEMP%)\n- filename: n6ynna.exe (Observed drop path C:\\Windows\\n6ynna.exe)\n- string: SendHealthHttp (Internal beacon function name)\n- string: get_path_sender (Tool internal name / build naming)",
+            "object_refs": [
+                "malware--981ba0df-88ce-54a1-a33a-0fce96aab001"
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "report",
+            "spec_version": "2.1",
+            "id": "report--6322ff6a-0e86-5e24-bde4-a6fe413839d9",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-12T00:00:00.000Z",
+            "modified": "2026-12-12T00:00:00.000Z",
+            "name": "IisHelper: native IIS reconnaissance and a fixed HTTPS request",
+            "description": "A Windows DLL surfaced under the #NemesIIS hashtag. It is a native x86 payload behind minimal .NET metadata (a single empty managed class, which shifts automated classification toward MSIL), executed via rundll32 by ordinal #1. It reads selected IIS configuration fields referenced by a quoted -h command-line argument (physicalPath/name/bindingInformation, falling back to %SystemDrive%\\\\inetpub\\\\wwwroot) and the current account and token privileges, writing them to a local report in %TEMP%. Separately, it attempts a fixed 113-byte HTTPS request (GET /?status=ok, User-Agent local-health-check/1.0) over Windows SChannel to a disposable Cloudflare quick-tunnel; the request carries none of the collected fields and the handshake disables automatic server-certificate-chain validation. Error/log strings mix English and Indonesian (connect gagal, recv saat ... gagal), a linguistic hint about the author rather than an identification. Its relationship to CVE-2026-142748 is not established: the hashtag and its absence from a particular public IOC set do not resolve whether that vulnerability delivered it. The broader documented post-exploitation kit seen on servers compromised via that CVE (Mallox, infostealer, Nim implant, Cobalt Strike, revsocks, Nitol, GodPotato, webshells) is kept here as context only.",
+            "report_types": [
+                "malware",
+                "threat-report"
+            ],
+            "published": "2026-12-12T00:00:00Z",
+            "object_refs": [
+                "malware--981ba0df-88ce-54a1-a33a-0fce96aab001",
+                "indicator--657cf240-5782-54d4-a15b-47e0257e2121",
+                "indicator--2c520826-966e-5fae-a0a9-ab99518e800d",
+                "indicator--1158b75c-9325-588f-9356-886997d889c8",
+                "indicator--0aaa5596-1bb5-59d0-944f-aae3f8b797a7",
+                "indicator--ce6862c1-9e64-52fd-9323-3b8af6cd061d",
+                "indicator--4316cab5-09a9-50d5-9c2a-c96a2cfbe423",
+                "indicator--2d7aed78-3f72-5c60-8368-9c1a0ca3f3e0",
+                "indicator--5f1998a1-4966-54b3-ad54-fd8f3bbfa243",
+                "indicator--8f80dada-0762-585e-96db-310232e4029c",
+                "relationship--065b49c4-4573-58d3-8a50-7fe657c0f434",
+                "relationship--287af304-8f84-514c-9972-a08fb1d12bd8",
+                "relationship--e77af4ee-9974-5649-8470-fde199889a0f",
+                "relationship--d4bcba15-ef31-5875-8780-c842d748853b",
+                "relationship--95bf2030-337d-5c2d-88f4-732f87b2ffa5",
+                "relationship--ef6eb3f7-4aec-52bc-ab25-d59291870075",
+                "relationship--5c7b0df6-cfb7-57da-a8e4-2c62fc87736a",
+                "relationship--5cfd7fad-816f-5163-b4f9-b711add135d4",
+                "relationship--3fb4291b-fee5-5691-b413-b24575b1db7f",
+                "attack-pattern--c82e78be-ad4a-5ce0-a885-2f21133052d8",
+                "relationship--a946b3dc-ee8e-52a2-8f03-6dfcbac04282",
+                "attack-pattern--31d7eee1-d8da-5472-a741-eaeee08ac717",
+                "relationship--bea7a571-f223-51b2-8598-247c853facb4",
+                "attack-pattern--7804f2d7-175b-5906-9f35-e05ad90a9f43",
+                "relationship--6c3fb5a2-56c0-5cd2-a3c8-789bf1d6baa8",
+                "attack-pattern--12a8a04d-669d-5608-b602-87bbeafad385",
+                "relationship--592c56f9-ea36-5561-9a7b-388eb6ceae49",
+                "attack-pattern--8c9e7caf-2f68-517f-83dc-fd59cdbe04e3",
+                "relationship--78bc0698-6a0f-5260-ad72-c92ff6ce1eca",
+                "attack-pattern--b171ad0a-98e2-5f82-a5b2-5cef9d30b102",
+                "relationship--6e10931a-d5fe-5024-b06e-e30ecef70b54",
+                "attack-pattern--96915173-3f31-5b23-9291-b9e97464c346",
+                "relationship--473b62b6-0550-5e90-8bb7-86609773f05e",
+                "attack-pattern--a5f2e6fe-abf8-513e-9aec-6717ea03e6c6",
+                "relationship--f3b0d1e4-6cb0-5c8c-b249-fdc32241846f",
+                "attack-pattern--e444ee7e-99da-5104-8c68-a35eaa3f4dfc",
+                "relationship--443b0062-42cf-5287-bb6d-1524b705d989",
+                "note--7f4a02ff-abc4-5568-9a68-232764f4d963"
+            ],
+            "external_references": [
+                {
+                    "source_name": "article",
+                    "url": "https://medium.com/@seifreed/nemesiis-diaries-inside-the-iishelper-beacon-d46221911aef"
+                },
+                {
+                    "source_name": "reference",
+                    "url": "https://x.com/smica83/status/2131522578321666360"
+                },
+                {
+                    "source_name": "reference",
+                    "url": "https://www.elastic.co/security-labs/threat-command/nemesiis-post-exploitation-hunting-iis"
+                },
+                {
+                    "source_name": "reference",
+                    "url": "https://www.acronis.com/en/tru/posts/nemesiis-48-hours-in-who-is-exploiting-cve-2026-142748-and-what-they-want/"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        }
+    ]
+}

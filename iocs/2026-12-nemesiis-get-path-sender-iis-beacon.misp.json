@@ -1,0 +1,309 @@
+{
+  "Event": {
+    "uuid": "066257f6-39ff-5438-ba69-67e1ef824642",
+    "Attribute": [
+      {
+        "uuid": "0067e105-5140-5ded-a43f-860012591532",
+        "type": "imphash",
+        "value": "517d6c1a0ceae96085f8a24f25430490",
+        "category": "Payload delivery",
+        "to_ids": true,
+        "disable_correlation": false,
+        "comment": "Seed import hash",
+        "first_seen": "2026-12-03T00:00:00+00:00"
+      },
+      {
+        "uuid": "51b1f728-02d2-5331-8c0e-4f059887e0c3",
+        "type": "text",
+        "value": "115056655d15156048z4cfz9dzf6z1",
+        "category": "Payload delivery",
+        "to_ids": false,
+        "disable_correlation": false,
+        "comment": "vhash: Seed VT structural vhash (VT search returns only this sample -> unique/low-prevalence build)",
+        "first_seen": "2026-12-03T00:00:00+00:00"
+      },
+      {
+        "uuid": "1287c52e-e170-553c-8caf-36dc298b654a",
+        "type": "ssdeep",
+        "value": "3072:2A2Gqc7YpX0N7huBw3OWKamiXK41/+/2lLz14MThq51:2A9o0N78hWFBXu2lLbT051",
+        "category": "Payload delivery",
+        "to_ids": true,
+        "disable_correlation": false,
+        "comment": "Seed ssdeep (clustering)",
+        "first_seen": "2026-12-03T00:00:00+00:00"
+      },
+      {
+        "uuid": "6fd83508-6fe8-50f6-bd53-95d5cabe2263",
+        "type": "tlsh",
+        "value": "T12FD37C05B480C476E4BE1A3D4534DA752F7E7870DB606DDB63C81A7EAE342C09E39A27",
+        "category": "Payload delivery",
+        "to_ids": true,
+        "disable_correlation": false,
+        "comment": "Seed TLSH (clustering)",
+        "first_seen": "2026-12-03T00:00:00+00:00"
+      },
+      {
+        "uuid": "29e354cf-6ec4-53d2-b089-c3e4acbf644d",
+        "type": "domain",
+        "value": "maximize-advertisers-lamp-along.trycloudflare.com",
+        "category": "Network activity",
+        "to_ids": true,
+        "disable_correlation": false,
+        "comment": "C2 (disposable Cloudflare quick-tunnel), TLS/443",
+        "first_seen": "2026-12-03T00:00:00+00:00"
+      },
+      {
+        "uuid": "3027daa4-6138-50e1-83e4-007f2ace7a59",
+        "type": "ip-dst",
+        "value": "104.16.230.132",
+        "category": "Network activity",
+        "to_ids": false,
+        "disable_correlation": false,
+        "comment": "Cloudflare edge fronting the tunnel (shared infra, historical observable, not actionable)",
+        "first_seen": "2026-12-03T00:00:00+00:00"
+      },
+      {
+        "uuid": "26a1e25b-1d3d-55c6-99ae-c9242069001b",
+        "type": "ip-dst",
+        "value": "104.16.231.132",
+        "category": "Network activity",
+        "to_ids": false,
+        "disable_correlation": false,
+        "comment": "Cloudflare edge fronting the tunnel (shared infra, historical observable, not actionable)",
+        "first_seen": "2026-12-03T00:00:00+00:00"
+      },
+      {
+        "uuid": "5cac6e97-56f5-542d-a068-9ca451c0357d",
+        "type": "filename",
+        "value": "get_path_sender_result.txt",
+        "category": "Payload delivery",
+        "to_ids": true,
+        "disable_correlation": false,
+        "comment": "Result file written to %TEMP%",
+        "first_seen": "2026-12-03T00:00:00+00:00"
+      },
+      {
+        "uuid": "73826710-5ad8-5deb-9085-7dd15f1d6948",
+        "type": "filename",
+        "value": "get_path_senderlog",
+        "category": "Payload delivery",
+        "to_ids": true,
+        "disable_correlation": false,
+        "comment": "Log file written to %TEMP%",
+        "first_seen": "2026-12-03T00:00:00+00:00"
+      },
+      {
+        "uuid": "6e8743cc-e999-5bab-8b23-f40f8a8bd749",
+        "type": "filename",
+        "value": "n6ynna.exe",
+        "category": "Payload delivery",
+        "to_ids": true,
+        "disable_correlation": false,
+        "comment": "Observed drop path C:\\Windows\\n6ynna.exe",
+        "first_seen": "2026-12-03T00:00:00+00:00"
+      },
+      {
+        "uuid": "16b3960c-9db5-550d-84ad-346a99f2592f",
+        "type": "user-agent",
+        "value": "local-health-check/1.0",
+        "category": "Network activity",
+        "to_ids": true,
+        "disable_correlation": false,
+        "comment": "Beacon User-Agent (health-check disguise)",
+        "first_seen": "2026-12-03T00:00:00+00:00"
+      },
+      {
+        "uuid": "507fe684-73ff-5fe4-92b0-13ca931ebcf8",
+        "type": "text",
+        "value": "SendHealthHttp",
+        "category": "Other",
+        "to_ids": false,
+        "disable_correlation": false,
+        "comment": "string: Internal beacon function name",
+        "first_seen": "2026-12-03T00:00:00+00:00"
+      },
+      {
+        "uuid": "ef974610-1fd7-5ac4-86ba-0593b8783d6f",
+        "type": "text",
+        "value": "get_path_sender",
+        "category": "Other",
+        "to_ids": false,
+        "disable_correlation": false,
+        "comment": "string: Tool internal name / build naming",
+        "first_seen": "2026-12-03T00:00:00+00:00"
+      },
+      {
+        "uuid": "88fb5407-bfc2-5186-855f-46cf0ebd9e88",
+        "type": "yara",
+        "value": "import \"pe\"\nimport \"dotnet\"\n\nrule Win_NemesIIS_GetPathSender_IisHelper\n{\n    meta:\n        description = \"NemesIIS-tagged native IIS recon/beacon tool (get_path_sender / IisHelper, RL: Win32.Trojan.Ravartar) behind minimal .NET metadata (a single empty managed class); a raw-socket SChannel TLS 'health-check' request to a Cloudflare quick-tunnel. Run via rundll32 ordinal #1.\"\n        author = \"Marc Rivero Lopez | @seifreed\"\n        date = \"2026-12-12\"\n        reference = \"https://medium.com/@seifreed/nemesiis-diaries-inside-the-iishelper-beacon-d46221911aef\"\n        hash1 = \"af594248116738e5f9ec3f01190d616cf6934cd6ac75acc0ad52e4fffa09294b\"\n        imphash = \"517d6c1a0ceae96085f8a24f25430490\"\n    strings:\n        $n1 = \"get_path_sender\" ascii\n        $n2 = \"SendHealthHttp\" ascii\n        $n3 = \"IIS Helper Module\" wide\n        $ua = \"local-health-check/1.0\" ascii\n        $h1 = \"GET /?status=ok HTTP/1.1\" ascii\n        $id1 = \"recv saat\" ascii\n        $id2 = \"gagal le=%d\" ascii\n        $lg1 = \"Worker sudah jalan, skip duplikat\" ascii\n        $lg2 = \"Entry dipanggil\" ascii\n        $lg3 = \"health endpoint response kosong\" ascii\n        $p1 = \"physicalPath\" ascii\n        $p2 = \"\\\\inetpub\\\\wwwroot\" ascii\n    condition:\n        uint16(0) == 0x5A4D\n        and filesize < 2MB\n        and (\n            pe.imphash() == \"517d6c1a0ceae96085f8a24f25430490\"\n            or any of ($lg1, $lg2, $lg3)\n            or 3 of ($n1, $n2, $n3, $ua, $h1, $id1, $id2, $p1, $p2)\n        )\n}\n\nrule MSIL_Decoy_Over_Native_SChannel_Beacon\n{\n    meta:\n        description = \"Heuristic: a PE marked as .NET whose real payload is native code (an empty managed class body) that natively imports raw WS2_32 sockets + Secur32/SChannel for a raw-socket TLS client. Generalizes the NemesIIS get_path_sender / IisHelper evasion pattern; may also catch unrelated tools using the same minimal-.NET-metadata-over-native shape. Validate against goodware before deploying (mixed-mode C++/CLI can resemble this).\"\n        author = \"Marc Rivero Lopez | @seifreed\"\n        date = \"2026-12-12\"\n        reference = \"https://medium.com/@seifreed/nemesiis-diaries-inside-the-iishelper-beacon-d46221911aef\"\n        hash1 = \"af594248116738e5f9ec3f01190d616cf6934cd6ac75acc0ad52e4fffa09294b\"\n    condition:\n        uint16(0) == 0x5A4D\n        and filesize < 5MB\n        and dotnet.is_dotnet\n        and dotnet.number_of_user_strings <= 2\n        and pe.imports(\"WS2_32.dll\", \"socket\")\n        and pe.imports(\"WS2_32.dll\", \"send\")\n        and pe.imports(\"Secur32.dll\", \"InitializeSecurityContextA\")\n}",
+        "category": "Artifacts dropped",
+        "to_ids": false,
+        "disable_correlation": false,
+        "comment": "get_path_sender / IisHelper detection rules"
+      },
+      {
+        "uuid": "acd1e114-616c-5db0-b547-15d3512f480b",
+        "type": "snort",
+        "value": "# Suricata rules - NemesIIS get_path_sender / IisHelper IIS beacon\n# Author: Marc Rivero Lopez | @seifreed\n# The beacon runs over a raw-socket SChannel TLS client, so the HTTP \"health check\" is not visible on the wire;\n# detection on the network is the TLS SNI of the disposable Cloudflare quick-tunnel (IOC, perishable).\n# The cleartext HTTP rule is a defensive fallback in case the disguise is ever sent unencrypted\n# (e.g. a misconfigured/relay hop), and to catch sandbox/test traffic.\n\nalert tls $HOME_NET any -> $EXTERNAL_NET any (msg:\"NemesIIS get_path_sender beacon - C2 trycloudflare quick-tunnel SNI\"; flow:established,to_server; tls.sni; content:\"maximize-advertisers-lamp-along.trycloudflare.com\"; bsize:49; classtype:command-and-control; reference:url,medium.com/@seifreed/nemesiis-diaries-inside-the-iishelper-beacon-d46221911aef; metadata:author Marc Rivero Lopez | @seifreed, created_at 2026_12_12, sha256 af594248116738e5f9ec3f01190d616cf6934cd6ac75acc0ad52e4fffa09294b; sid:3026121201; rev:1;)\n\nalert http $HOME_NET any -> $EXTERNAL_NET any (msg:\"NemesIIS get_path_sender beacon - health-check HTTP disguise (cleartext fallback)\"; flow:established,to_server; http.method; content:\"GET\"; http.uri; content:\"/?status=ok\"; bsize:11; http.user_agent; content:\"local-health-check/1.0\"; bsize:22; classtype:command-and-control; reference:url,medium.com/@seifreed/nemesiis-diaries-inside-the-iishelper-beacon-d46221911aef; metadata:author Marc Rivero Lopez | @seifreed, created_at 2026_12_12, sha256 af594248116738e5f9ec3f01190d616cf6934cd6ac75acc0ad52e4fffa09294b; sid:3026121202; rev:1;)",
+        "category": "Network activity",
+        "to_ids": false,
+        "disable_correlation": false,
+        "comment": "get_path_sender / IisHelper detection rules"
+      },
+      {
+        "uuid": "6ce19f1a-dabe-53c9-a54d-a075dc8b4095",
+        "type": "link",
+        "value": "https://medium.com/@seifreed/nemesiis-diaries-inside-the-iishelper-beacon-d46221911aef",
+        "category": "External analysis",
+        "to_ids": false,
+        "disable_correlation": false,
+        "comment": "Article"
+      },
+      {
+        "uuid": "81a11c94-7fbd-52d8-9d4d-e03c83d05666",
+        "type": "link",
+        "value": "https://x.com/smica83/status/2131522578321666360",
+        "category": "External analysis",
+        "to_ids": false,
+        "disable_correlation": false,
+        "comment": "Public source"
+      },
+      {
+        "uuid": "849b22a7-b9de-59be-94ed-08a138a94921",
+        "type": "link",
+        "value": "https://www.elastic.co/security-labs/threat-command/nemesiis-post-exploitation-hunting-iis",
+        "category": "External analysis",
+        "to_ids": false,
+        "disable_correlation": false,
+        "comment": "Public source"
+      },
+      {
+        "uuid": "e46f1917-d416-588f-a555-92fa7cd3ea3a",
+        "type": "link",
+        "value": "https://www.acronis.com/en/tru/posts/nemesiis-48-hours-in-who-is-exploiting-cve-2026-142748-and-what-they-want/",
+        "category": "External analysis",
+        "to_ids": false,
+        "disable_correlation": false,
+        "comment": "Public source"
+      },
+      {
+        "uuid": "500da382-504e-5d12-add8-fde5fa654072",
+        "type": "comment",
+        "value": "A Windows DLL surfaced under the #NemesIIS hashtag. It is a native x86 payload behind minimal .NET metadata (a single empty managed class, which shifts automated classification toward MSIL), executed via rundll32 by ordinal #1. It reads selected IIS configuration fields referenced by a quoted -h command-line argument (physicalPath/name/bindingInformation, falling back to %SystemDrive%\\\\inetpub\\\\wwwroot) and the current account and token privileges, writing them to a local report in %TEMP%. Separately, it attempts a fixed 113-byte HTTPS request (GET /?status=ok, User-Agent local-health-check/1.0) over Windows SChannel to a disposable Cloudflare quick-tunnel; the request carries none of the collected fields and the handshake disables automatic server-certificate-chain validation. Error/log strings mix English and Indonesian (connect gagal, recv saat ... gagal), a linguistic hint about the author rather than an identification. Its relationship to CVE-2026-142748 is not established: the hashtag and its absence from a particular public IOC set do not resolve whether that vulnerability delivered it. The broader documented post-exploitation kit seen on servers compromised via that CVE (Mallox, infostealer, Nim implant, Cobalt Strike, revsocks, Nitol, GodPotato, webshells) is kept here as context only.",
+        "category": "Other",
+        "to_ids": false,
+        "disable_correlation": false
+      }
+    ],
+    "Object": [
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "8f3735ac-1a59-5068-a137-dc66384ae5c8",
+        "Attribute": [
+          {
+            "uuid": "fe2d614f-b750-570a-b12d-95abc5792f1a",
+            "object_relation": "sha256",
+            "value": "af594248116738e5f9ec3f01190d616cf6934cd6ac75acc0ad52e4fffa09294b",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "3775bb6e-8bd3-56df-8a7c-1cb40f0357e0",
+            "object_relation": "filename",
+            "value": "get_path_sender_v2-1796316699032-x86.dll / IisHelper.dll",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "Native IIS recon/beacon (seed)",
+        "first_seen": "2026-12-03T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "d23f94bc-0a6d-5859-9c69-2c14f2a3adeb",
+        "Attribute": [
+          {
+            "uuid": "c0792dfc-3310-5440-b66c-d6578a9cd21f",
+            "object_relation": "sha256",
+            "value": "dee22e20c4bb5e4c76c288a85b37c419fb4f79f4af29df181b42155179241f2a",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "8a0efa27-8cb7-5a7a-9ffc-03cf82353e58",
+            "object_relation": "filename",
+            "value": "af5942481167.zip",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "AES-encrypted container / execution parent of the seed",
+        "first_seen": "2026-12-11T00:00:00+00:00"
+      }
+    ],
+    "Tag": [
+      {
+        "name": "tlp:clear"
+      },
+      {
+        "name": "type:OSINT"
+      },
+      {
+        "name": "malware_classification:malware-category=\"Backdoor\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"System Binary Proxy Execution: Rundll32 - T1218.011\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Masquerading - T1036\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Obfuscated Files or Information - T1027\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"File and Directory Discovery - T1083\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"System Information Discovery - T1082\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"System Owner/User Discovery - T1033\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Application Layer Protocol: Web Protocols - T1071.001\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Encrypted Channel: Asymmetric Cryptography - T1573.002\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Protocol Tunneling - T1572\""
+      }
+    ],
+    "info": "IisHelper: native IIS reconnaissance and a fixed HTTPS request",
+    "date": "2026-12-12",
+    "threat_level_id": "2",
+    "analysis": "2",
+    "distribution": "3",
+    "published": false
+  }
+}

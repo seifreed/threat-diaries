@@ -18,7 +18,7 @@ Case slugs follow `YYYY-MM-<short-name>`, so every file for a case shares the sa
 
 | Format | File | Notes |
 |---|---|---|
-| CSV | `iocs/<slug>.csv` | Columns `type,value,description,first_seen,source`. Types: `sha256`, `md5`, `url`, `ip`, `ip:port`, `package`, `build_id`, `string`, `ja4h`. |
+| CSV | `iocs/<slug>.csv` | Columns `type,value,description,first_seen,source`. Types: `sha256`, `md5`, `url`, `ip`, `ip:port`, `domain`, `imphash`, `vhash`, `ssdeep`, `tlsh`, `filename`, `user_agent`, `package`, `build_id`, `string`, `ja4h`. |
 | STIX 2.1 | `iocs/<slug>.stix2.json` | Bundle with identity, malware (family), indicators (STIX, YARA and Suricata patterns), MITRE ATT&CK attack-patterns, relationships, a note with extra hunting artifacts and a report object. TLP:CLEAR. |
 | MISP | `iocs/<slug>.misp.json` | Event in MISP core format: `file` objects (sha256/md5/filename), network attributes, YARA/Snort attributes, `tlp:clear`, `type:OSINT` and `mitre-attack-pattern` galaxy tags. Import via *Add Event > Import from MISP JSON*. |
 | YARA | `yara/<slug>.yar` | |
@@ -33,6 +33,7 @@ Network indicators are **not** defanged in the CSV, STIX and MISP files so they 
 | Date | Case | Article | IOCs | Rules |
 |---|---|---|---|---|
 | 2026-12-11 | PyPI `compress-template` → obfuscated macOS loader → in-memory WebSocket backdoor (macOS WS Agent) | [Medium](https://medium.com/@seifreed/an-obfuscated-macos-backdoor-linked-to-a-malicious-pypi-package-bb9b4116e700) | [CSV](iocs/2026-12-pypi-compress-template-macos-ws-agent.csv) · [STIX 2.1](iocs/2026-12-pypi-compress-template-macos-ws-agent.stix2.json) · [MISP](iocs/2026-12-pypi-compress-template-macos-ws-agent.misp.json) | [YARA](yara/2026-12-pypi-compress-template-macos-ws-agent.yar) · [Suricata](suricata/2026-12-pypi-compress-template-macos-ws-agent.rules) · [Sigma](sigma/2026-12-pypi-compress-template-macos-ws-agent.yml) · [ATT&CK layer](mitre/2026-12-pypi-compress-template-macos-ws-agent.attack-layer.json) |
+| 2026-12-12 | NemesIIS name collision: native IIS reconnaissance / fixed HTTPS beacon (IisHelper / get_path_sender) behind minimal .NET metadata | [Medium](https://medium.com/@seifreed/nemesiis-diaries-inside-the-iishelper-beacon-d46221911aef) | [CSV](iocs/2026-12-nemesiis-get-path-sender-iis-beacon.csv) · [STIX 2.1](iocs/2026-12-nemesiis-get-path-sender-iis-beacon.stix2.json) · [MISP](iocs/2026-12-nemesiis-get-path-sender-iis-beacon.misp.json) | [YARA](yara/2026-12-nemesiis-get-path-sender-iis-beacon.yar) · [Suricata](suricata/2026-12-nemesiis-get-path-sender-iis-beacon.rules) · [Sigma](sigma/2026-12-nemesiis-get-path-sender-iis-beacon.yml) · [ATT&CK layer](mitre/2026-12-nemesiis-get-path-sender-iis-beacon.attack-layer.json) |
 
 ## License
 
