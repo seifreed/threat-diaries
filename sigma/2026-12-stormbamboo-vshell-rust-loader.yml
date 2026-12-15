@@ -1,0 +1,98 @@
+title: StormBamboo Rust mpclient.dll backdoor - config and persistence artifacts
+id: 89229b1b-a409-4ca6-993c-113703fedb99
+status: experimental
+description: >
+  Detects host artifacts of StormBamboo's bespoke Rust backdoor that sideloads as a fake
+  Microsoft Defender mpclient.dll: its config/flag files under %PROGRAMDATA%\Microsoft\UserData\,
+  its Run-key persistence value, and the mpclient_real.dll DLL-proxy. Derived from static RE
+  (see report/REVERSING.md); not in Volexity's published IOCs.
+references:
+  - https://www.volexity.com/blog/2026/12/10/stormbamboo-exploits-a-disaster-in-nepal-for-targeted-spear-phishing/
+author: research (marc)
+date: 2026/12/13
+logsource:
+  category: file_event
+  product: windows
+detection:
+  cfg_files:
+    TargetFilename|contains:
+      - '\Microsoft\UserData\.mp_cfg'
+      - '\Microsoft\UserData\.wuv.flag'
+  install_files:
+    TargetFilename|contains:
+      - '\Microsoft\Credentials\MpDlpService.exe'
+      - '\Microsoft\Credentials\mpclient.dll'
+      - '\Microsoft\Credentials\cred.dat'
+      - '\Temp\log_de.log'
+  proxy_dll:
+    TargetFilename|endswith: '\mpclient_real.dll'
+  condition: cfg_files or install_files or proxy_dll
+falsepositives:
+  - Unlikely; these paths/names are specific to this implant
+level: high
+tags:
+  - attack.persistence
+  - attack.t1547.001
+  - attack.stealth
+  - attack.t1574.001
+---
+title: StormBamboo Rust backdoor Run-key persistence (SecurityHealth masquerade)
+id: d2548c22-5ba4-495f-8afe-0153a7604878
+status: experimental
+description: >
+  StormBamboo Rust backdoor persists under a Run value (observed name SecurityHealth, masquerading
+  as Defender) whose data points to the sideload pair in %APPDATA%\Microsoft\Credentials\. Keyed on
+  the data path to avoid false positives on the legitimate SecurityHealth value. The uninstall
+  handler instead references the value name WindowsVersionUpdater.
+references:
+  - https://www.volexity.com/blog/2026/12/10/stormbamboo-exploits-a-disaster-in-nepal-for-targeted-spear-phishing/
+author: research (marc)
+date: 2026/12/13
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection:
+    TargetObject|contains: '\Software\Microsoft\Windows\CurrentVersion\Run\'
+  data_path:
+    Details|contains:
+      - '\Microsoft\Credentials\MpDlpService.exe'
+      - '\Microsoft\Credentials\mpclient'
+  name_tell:
+    TargetObject|endswith: '\WindowsVersionUpdater'
+  condition: (selection and data_path) or name_tell
+falsepositives:
+  - Unlikely
+level: high
+tags:
+  - attack.persistence
+  - attack.t1547.001
+---
+title: StormBamboo fake mpclient.dll / mpclient_real.dll sideload outside Defender platform
+id: f9b8029c-8dd4-4f19-899d-f212fb264205
+status: experimental
+description: >
+  Any process loading mpclient.dll or its proxied mpclient_real.dll from outside the genuine
+  Windows Defender Platform directory - the StormBamboo DLL-proxy sideload. Keyed on the loaded
+  module and its location, not on the host executable name (the host is a renamed MpDlpService).
+references:
+  - https://www.volexity.com/blog/2026/12/10/stormbamboo-exploits-a-disaster-in-nepal-for-targeted-spear-phishing/
+author: research (marc)
+date: 2026/12/13
+logsource:
+  category: image_load
+  product: windows
+detection:
+  selection:
+    ImageLoaded|endswith:
+      - '\mpclient.dll'
+      - '\mpclient_real.dll'
+  filter_legit:
+    ImageLoaded|contains: '\Windows Defender\Platform\'
+  condition: selection and not filter_legit
+falsepositives:
+  - Genuine Defender platform paths (filtered)
+level: high
+tags:
+  - attack.stealth
+  - attack.t1574.001

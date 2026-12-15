@@ -1,0 +1,1889 @@
+{
+  "Event": {
+    "uuid": "5874b13f-6ca3-507d-bbe0-69b26e44426b",
+    "Attribute": [
+      {
+        "uuid": "8e81babc-676c-5578-a0d1-7b88b09e78b5",
+        "type": "ip-dst",
+        "value": "92.38.178.53",
+        "category": "Network activity",
+        "to_ids": true,
+        "disable_correlation": false,
+        "comment": "VSHELL C2 (G-Core Labs, JP, AS202422); shared/multi-tenant host, verify before blocking",
+        "first_seen": "2026-02-10T00:00:00+00:00"
+      },
+      {
+        "uuid": "75bb4840-9594-523b-9016-6b5494b0de89",
+        "type": "ip-dst|port",
+        "value": "92.38.178.53|65532",
+        "category": "Network activity",
+        "to_ids": true,
+        "disable_correlation": false,
+        "comment": "VSHELL stager-fetch port",
+        "first_seen": "2026-02-10T00:00:00+00:00"
+      },
+      {
+        "uuid": "93742d55-9bdd-5a7f-8c47-b5b9d4fa21d3",
+        "type": "ip-dst|port",
+        "value": "92.38.178.53|65533",
+        "category": "Network activity",
+        "to_ids": true,
+        "disable_correlation": false,
+        "comment": "VSHELL implant WebSocket port",
+        "first_seen": "2026-02-10T00:00:00+00:00"
+      },
+      {
+        "uuid": "7e791950-836e-50ce-aa41-8fa8c04510b9",
+        "type": "text",
+        "value": "Rust_WhiteBlack_2026_K8s_BD!",
+        "category": "Other",
+        "to_ids": false,
+        "disable_correlation": false,
+        "comment": "string: Hardcoded RC4 key decrypting the embedded VSHELL stager (strong static indicator)",
+        "first_seen": "2026-07-01T00:00:00+00:00"
+      },
+      {
+        "uuid": "921e7e17-55c2-56d7-9c8f-ad1b5665d0c2",
+        "type": "text",
+        "value": "mpclient_real.dll",
+        "category": "Other",
+        "to_ids": false,
+        "disable_correlation": false,
+        "comment": "string: DLL-proxy target (renamed genuine Defender DLL)",
+        "first_seen": "2026-07-01T00:00:00+00:00"
+      },
+      {
+        "uuid": "0c0140ff-b8a1-5675-a130-41108657500e",
+        "type": "text",
+        "value": "/api/v1/beacon",
+        "category": "Other",
+        "to_ids": false,
+        "disable_correlation": false,
+        "comment": "string: Dormant HTTPS backdoor path (length-gated branch, not reached in this build)",
+        "first_seen": "2026-07-01T00:00:00+00:00"
+      },
+      {
+        "uuid": "e038ff13-0897-5d0b-96a3-5cf6a4841e9d",
+        "type": "text",
+        "value": "/home/vbccsb",
+        "category": "Other",
+        "to_ids": false,
+        "disable_correlation": false,
+        "comment": "string: Linux VSHELL developer build path (family/builder fingerprint)",
+        "first_seen": "2026-08-03T00:00:00+00:00"
+      },
+      {
+        "uuid": "44890184-ec6f-5831-8080-9f2688c71065",
+        "type": "text",
+        "value": "log_de.log",
+        "category": "Other",
+        "to_ids": false,
+        "disable_correlation": false,
+        "comment": "string: VSHELL guard/log file (Windows %TEMP% and Linux $TMPDIR)",
+        "first_seen": "2026-07-01T00:00:00+00:00"
+      },
+      {
+        "uuid": "d2d4bfb2-dfb1-5d68-b478-cfa20a2b91a4",
+        "type": "text",
+        "value": "log_de-0.log",
+        "category": "Other",
+        "to_ids": false,
+        "disable_correlation": false,
+        "comment": "string: Rotated VSHELL guard/log file (Linux)",
+        "first_seen": "2026-08-03T00:00:00+00:00"
+      },
+      {
+        "uuid": "3433a3c1-8005-50b5-9c37-e6d0cdfe5856",
+        "type": "text",
+        "value": "HISTFILE=/tmp/.del",
+        "category": "Other",
+        "to_ids": false,
+        "disable_correlation": false,
+        "comment": "string: Shell-history anti-forensics (Linux implant)",
+        "first_seen": "2026-08-03T00:00:00+00:00"
+      },
+      {
+        "uuid": "0af8f89d-c4cd-553a-a659-0cf86fb3dc8b",
+        "type": "filename",
+        "value": "cred.dat",
+        "category": "Payload delivery",
+        "to_ids": true,
+        "disable_correlation": false,
+        "comment": "1-byte install marker in %ProgramData%/Microsoft/Credentials",
+        "first_seen": "2026-07-01T00:00:00+00:00"
+      },
+      {
+        "uuid": "2a7dd04d-bbc1-5fc1-8326-df1abae75b64",
+        "type": "text",
+        "value": "WindowsVersionUpdater",
+        "category": "Other",
+        "to_ids": false,
+        "disable_correlation": false,
+        "comment": "string: Run-key value name referenced by the uninstall handler",
+        "first_seen": "2026-07-01T00:00:00+00:00"
+      },
+      {
+        "uuid": "ede99fd1-8922-58b6-a0dd-54a838e74592",
+        "type": "text",
+        "value": "2ae4e8508310db9b5a868735969a533c",
+        "category": "Payload delivery",
+        "to_ids": false,
+        "disable_correlation": false,
+        "comment": "vhash: VSHELL Linux build cluster (1,299 VT retrohunt matches; shared with C2-confirmed samples)",
+        "first_seen": "2026-12-08T00:00:00+00:00"
+      },
+      {
+        "uuid": "d4965f20-9c9c-53b9-b2a6-2fc92811d9dd",
+        "type": "text",
+        "value": "c9cb406017b455c727b936767e0c8bf7",
+        "category": "Payload delivery",
+        "to_ids": false,
+        "disable_correlation": false,
+        "comment": "vhash: VSHELL Linux build cluster (1,266 VT retrohunt matches; shared with C2-confirmed samples)",
+        "first_seen": "2026-12-08T00:00:00+00:00"
+      },
+      {
+        "uuid": "3f27d12f-0722-5970-b64e-4155320b9f3b",
+        "type": "link",
+        "value": "https://medium.com/@seifreed/reversing-a-vshell-loader-and-its-dormant-https-backdoor-71023fbbf35b",
+        "category": "External analysis",
+        "to_ids": false,
+        "disable_correlation": false,
+        "comment": "Article"
+      },
+      {
+        "uuid": "8d459385-d212-53d9-a5a8-94639d25de96",
+        "type": "link",
+        "value": "https://www.volexity.com/blog/2026/12/10/stormbamboo-exploits-a-disaster-in-nepal-for-targeted-spear-phishing/",
+        "category": "External analysis",
+        "to_ids": false,
+        "disable_correlation": false,
+        "comment": "Public source"
+      },
+      {
+        "uuid": "ccaa80d2-8b6f-53d5-adf0-c86edf902f58",
+        "type": "link",
+        "value": "https://tibcert.org/",
+        "category": "External analysis",
+        "to_ids": false,
+        "disable_correlation": false,
+        "comment": "Public source"
+      },
+      {
+        "uuid": "c2730c02-bbbd-5287-b2c4-bf987744adea",
+        "type": "comment",
+        "value": "Additive analysis to Volexity's 2026-12-10 StormBamboo report. A fake Windows Defender mpclient.dll is a bespoke Rust loader that DLL-proxies the genuine mpclient_real.dll and RC4-decrypts (key Rust_WhiteBlack_2026_K8s_BD!) an embedded 2,100-byte VSHELL stager; a second, length-gated branch implements an HTTPS /api/v1/beacon backdoor that this build does not reach (dormant). The same actor runs cross-platform VSHELL (Windows/Linux/macOS) from one C2, 92.38.178.53, on ports 65532/65533 with stager URLs GET /?a=<arch>&h=<ip>&t=ws_&p=<port>. Static RE recovered a Linux implant fingerprint (build path /home/vbccsb, guard files log_de.log/log_de-0.log, HISTFILE=/tmp/.del anti-forensics) tied together in one path-builder routine; this is a VSHELL-family (builder) fingerprint, not actor-exclusive.",
+        "category": "Other",
+        "to_ids": false,
+        "disable_correlation": false
+      }
+    ],
+    "Object": [
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "d2962cec-8c0a-50f0-8758-80c2a9680cfd",
+        "Attribute": [
+          {
+            "uuid": "b1490eb2-708e-5e77-9e01-394efb092c1e",
+            "object_relation": "sha256",
+            "value": "c649f6d7b901fe3dde81501eff6b88c23d33019a469069bf4649d4f376e7fa7e",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "7c6a0167-b5ed-58b5-9a67-c06cb5fe4d0a",
+            "object_relation": "filename",
+            "value": "mpclient.dll",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "Rust mpclient.dll backdoor (fake Defender DLL; RC4-staged VSHELL; dormant /api/v1/beacon branch)",
+        "first_seen": "2026-07-01T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "b612aa4e-2f4b-5791-83c0-f7315567ed43",
+        "Attribute": [
+          {
+            "uuid": "42e1f883-ce99-555f-9001-d7730440e657",
+            "object_relation": "sha256",
+            "value": "d6d2f1a6985e2e612d2e85bb0f8d63939ff4c787b10f896bd17f010431f45272",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "239338af-3cb8-54d6-b940-96faa1548327",
+            "object_relation": "filename",
+            "value": "ws_linux_amd64",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "Linux VSHELL loader (UPX-packed Go image)",
+        "first_seen": "2026-08-03T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "be980cf9-0e13-5027-a258-6f666429b1fc",
+        "Attribute": [
+          {
+            "uuid": "a71c7c47-cefa-51d5-a541-ed5284ca2b30",
+            "object_relation": "sha256",
+            "value": "9709e70329e5a61a9e7dc2da0417cd11eadfd2950316225139302cd784f21d5e",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "dd77585c-ca97-5622-8359-0ac1dd19628b",
+            "object_relation": "filename",
+            "value": "video.zip",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "Delivery archive tied to the same C2",
+        "first_seen": "2026-07-30T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "6a755074-30ce-5a9f-afca-fe2b3e033ab4",
+        "Attribute": [
+          {
+            "uuid": "57d612fc-ed74-5d1d-b35a-2df09b3c33d9",
+            "object_relation": "sha256",
+            "value": "e549f55575cb8f30c6ac9f85bff5170db21df57d47982f92f0d9ab7333d22dac",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "48b11f2f-8ff4-5db7-8342-9667964e7fac",
+            "object_relation": "filename",
+            "value": "lantern_x64.exe",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "Lantern-VPN decoy tied to the same C2 (historical, 2022)",
+        "first_seen": "2022-10-22T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "85d846d7-b06a-5ed1-8714-4f8e820aa1ef",
+        "Attribute": [
+          {
+            "uuid": "5fbf1c26-1173-5916-8295-0edfde3ddc17",
+            "object_relation": "sha256",
+            "value": "1a8b6fc73600b7f697f527fc7992cedecb5227804cdbfcd86adc3a7db49d17f2",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "8d98a584-d0ae-5213-939c-37d30445d8e6",
+            "object_relation": "filename",
+            "value": "windows_i386.exe",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CONFIRMED StormBamboo VSHELL (peexe); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+        "first_seen": "2026-12-08T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "32c2cbb7-9066-5e79-bed9-95d60997cb02",
+        "Attribute": [
+          {
+            "uuid": "3e86879a-b2e6-58aa-a884-6ce8b3657d46",
+            "object_relation": "sha256",
+            "value": "e97a8bb6294fddc3ccf3caafc86bd0a11b1d8b06d5a088d6d66840ce261e602a",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "706b9bb3-cc15-5a08-b8fb-8c568712a8cb",
+            "object_relation": "filename",
+            "value": "windows_i386.exe",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CONFIRMED StormBamboo VSHELL (peexe); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+        "first_seen": "2026-12-08T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "ec8e7ff6-05c4-5064-aa2a-f249a4d4d6a9",
+        "Attribute": [
+          {
+            "uuid": "2c6f7740-fbc1-5a5e-b4a0-4fe00d47a011",
+            "object_relation": "sha256",
+            "value": "bc9ace60c117c8ce85080b54e35011ef1e6ae4dc7e68f33fa93bebce7386f125",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "22c043e5-f971-5d7c-9df3-cc5c3e7a331a",
+            "object_relation": "filename",
+            "value": "bc9ace60c117c8ce85080b54e35011ef1e6ae4dc7e68f33fa93bebce7386",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CONFIRMED StormBamboo VSHELL (peexe); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+        "first_seen": "2026-12-08T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "1e1b456f-ee65-5ec1-b226-99598d0d9ad0",
+        "Attribute": [
+          {
+            "uuid": "2436d2fc-9ac1-5ecb-8673-30bb84b6536c",
+            "object_relation": "sha256",
+            "value": "59998eb68d11cffe0743bc88404154f7987a173242145dd037dc7ad7f6f2e629",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "7962c088-1f48-52a2-927f-7dee9b35a414",
+            "object_relation": "filename",
+            "value": "vt_upload_c468c21386304fe6aa1f860e5321df53.bin",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CONFIRMED StormBamboo VSHELL (peexe); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+        "first_seen": "2026-12-08T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "962c6786-7097-51f4-8da9-bee9125f605d",
+        "Attribute": [
+          {
+            "uuid": "ad89041f-b9bd-593b-ac14-4c72f2bd853e",
+            "object_relation": "sha256",
+            "value": "756593c7e22fedc41dd4fea62918f97f5ec3734b2ccf466dcdb8b9f646542b06",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "cc4d1a68-af8e-509b-b8f5-0f9812c183ab",
+            "object_relation": "filename",
+            "value": "vt_upload_68c9607cb10a442f8d135c537506302a.bin",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CONFIRMED StormBamboo VSHELL (peexe); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+        "first_seen": "2026-12-11T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "14d350ec-98f2-552a-9b4b-b5a2aec84dee",
+        "Attribute": [
+          {
+            "uuid": "5d3aa36e-3c93-5f02-9d3d-7a7860006601",
+            "object_relation": "sha256",
+            "value": "69fb1d5470c5f96f14b4f27fcc0ad87a632e4d6cb4ce77b4b2fee6573169413b",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "90ffde86-cf48-5658-83bd-f97e8355e16c",
+            "object_relation": "filename",
+            "value": "C:/Windows/x7437t4p.exe",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CONFIRMED StormBamboo VSHELL (peexe); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+        "first_seen": "2026-02-10T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "639a9e95-c3aa-5d74-bf31-f559f3008674",
+        "Attribute": [
+          {
+            "uuid": "a5dafb19-c1d8-5318-ae10-13eb53a37541",
+            "object_relation": "sha256",
+            "value": "17e4c676c78a3a61fe98544222924152759afb0c5e3105897396984484c07b7c",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "6c53d6f3-f980-5dd6-aae9-de67529cfc66",
+            "object_relation": "filename",
+            "value": "windows_i386.exe",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CONFIRMED StormBamboo VSHELL (peexe); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+        "first_seen": "2026-12-08T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "4ae55b81-7075-5e0b-a59d-8fcb57273bfc",
+        "Attribute": [
+          {
+            "uuid": "1edee0e1-403b-5852-ab96-59965126d112",
+            "object_relation": "sha256",
+            "value": "396e07a757b1b8d3df340829423011575097217d33806f6c30b3dee62809b786",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "dc1c8cd1-21c7-5320-a9fb-3a676fcc73af",
+            "object_relation": "filename",
+            "value": "C:/Windows/s1moxxt7g.exe",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CONFIRMED StormBamboo VSHELL (peexe); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+        "first_seen": "2026-12-08T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "0c6e4c1d-acf4-5cbf-8282-cc1785064daa",
+        "Attribute": [
+          {
+            "uuid": "273f5632-86e4-5c7a-89bb-d611e0465d0b",
+            "object_relation": "sha256",
+            "value": "6bc06e8e81f386031188ca010baa4ea804029b11fd4e6cfd7b2740b5f0f87155",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "708b9044-755a-5224-a803-622d7b069aba",
+            "object_relation": "filename",
+            "value": "windows_amd64.exe",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CONFIRMED StormBamboo VSHELL (peexe); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+        "first_seen": "2026-12-09T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "58bdd1fe-e193-5097-8d42-16f21c986e27",
+        "Attribute": [
+          {
+            "uuid": "079f7b6d-cef1-5d8c-8668-724199143619",
+            "object_relation": "sha256",
+            "value": "b1cc73ab5708c03d0a5ba64945b9a1d98d0834f1f887086dd6d214f1fc97792a",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "f617f4f2-a03c-5a67-808e-619e075a3725",
+            "object_relation": "filename",
+            "value": "D:/auto_black_abuse/resources/unzipped/20261213_061212_2026-",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CONFIRMED StormBamboo VSHELL (elf); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+        "first_seen": "2026-12-08T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "9eb349e4-4b86-5790-9493-b071dc893da4",
+        "Attribute": [
+          {
+            "uuid": "2fcef32d-2007-5340-a4ea-111753a0061f",
+            "object_relation": "sha256",
+            "value": "d85549d0e7382b616de68560e665d95a7f25b56dfcedd936f43bea60a585abae",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "4732992c-cc81-5f82-bc54-5fc32cb1af43",
+            "object_relation": "filename",
+            "value": "windows_amd64.exe",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CONFIRMED StormBamboo VSHELL (peexe); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+        "first_seen": "2026-12-09T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "1960074f-c672-583e-b167-3815d69355bd",
+        "Attribute": [
+          {
+            "uuid": "9609d4dc-a43c-5aca-a5c2-b7a6a84db1f3",
+            "object_relation": "sha256",
+            "value": "2395bce7c4847ce716ae042b61598f4c8c6fe1b17374ba92a6a51955d761a5be",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "ac6bb508-f920-5010-97d2-dfb69e02443e",
+            "object_relation": "filename",
+            "value": "C:/Windows/f5mwy2g3s.exe",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CONFIRMED StormBamboo VSHELL (peexe); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+        "first_seen": "2026-02-10T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "0397ecf4-691c-5309-a78b-5c50c9c2d8d6",
+        "Attribute": [
+          {
+            "uuid": "8286b8de-22a0-5435-9037-4ceddbcf37d9",
+            "object_relation": "sha256",
+            "value": "2c2882fbba5a7a257b2120eecbe948b67db03ab9b7bf0e6126419985a4aa7f4e",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "00dbd26e-4aa7-5fd8-ab80-0e7d23229e29",
+            "object_relation": "filename",
+            "value": "2c2882fbba5a7a257b2120eecbe948b67db03ab9b7bf0e6126419985a4aa",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CONFIRMED StormBamboo VSHELL (elf); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+        "first_seen": "2026-12-08T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "8538afa4-ff56-5140-8576-0aac527ba174",
+        "Attribute": [
+          {
+            "uuid": "4469c2c0-5598-5bdd-b255-18a7e6058de3",
+            "object_relation": "sha256",
+            "value": "127fc2ddfa5e459277241b5f261f1ef53572650f00fd7a7e5288c76a81999805",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "d6eb8db3-6e36-5990-8d86-1533d1459c4d",
+            "object_relation": "filename",
+            "value": "-",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CONFIRMED StormBamboo VSHELL (peexe); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+        "first_seen": "2026-02-10T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "4dd121e9-40ef-5ede-a2d4-ab17e41a7105",
+        "Attribute": [
+          {
+            "uuid": "21032808-15e5-5d34-a24a-f7edf9abd39f",
+            "object_relation": "sha256",
+            "value": "7f8afa82c5c696a37295f1cacd9c5e9187170335f76429f5aecbdc0340c3a971",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "087e445f-a1e9-521d-be72-7f91ef535308",
+            "object_relation": "filename",
+            "value": "D:/auto_black_abuse/resources/unzipped/20261213_061212_2026-",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CONFIRMED StormBamboo VSHELL (elf); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+        "first_seen": "2026-12-08T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "0cdac940-2015-5425-968d-a8fd65009efb",
+        "Attribute": [
+          {
+            "uuid": "3ec342fc-327f-57cf-b371-cf89ebc4d4e4",
+            "object_relation": "sha256",
+            "value": "6532b21fd5b2eef75d0177e21061631f249d6b3392334b762dee5f826061c2eb",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "70a3e584-722b-5e68-b693-d415bf602713",
+            "object_relation": "filename",
+            "value": "-",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CONFIRMED StormBamboo VSHELL (macho); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+        "first_seen": "2026-12-10T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "e5fda2c8-ef43-5a6b-832c-9d4ba0ec20e4",
+        "Attribute": [
+          {
+            "uuid": "8df0459f-4167-51c4-9c1d-5876b7efa37e",
+            "object_relation": "sha256",
+            "value": "eb9e31c9f68ab4b4e2bc330f10329b196046775ecfc0508557c357a2c45ba1c4",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "645c5a2e-23a7-50cb-9d38-255f37766053",
+            "object_relation": "filename",
+            "value": "-",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CONFIRMED StormBamboo VSHELL (macho); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+        "first_seen": "2026-12-10T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "4b71da03-b657-5575-a61a-26fd5aa019ac",
+        "Attribute": [
+          {
+            "uuid": "f284b775-324e-5fa4-9ec1-7cdd62589723",
+            "object_relation": "sha256",
+            "value": "952a364d8f7b8504e6e339cd58e063a243f86d025b8b263f566fa3708911aa91",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "8840b0e8-5aba-5ede-a8d8-59a35b07aff9",
+            "object_relation": "filename",
+            "value": "ws_stager_darwin_arm64",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CONFIRMED StormBamboo VSHELL (macho); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+        "first_seen": "2026-12-08T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "ab14835c-5142-5e31-a165-9bfb32cdc0a2",
+        "Attribute": [
+          {
+            "uuid": "6852f85b-bc2f-57f6-a708-2603259a24b0",
+            "object_relation": "sha256",
+            "value": "eefaefe01066edd8054372f750edf3ded1f5b4320534c3866eead31aa4e09c46",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "fc3c9df7-2e5f-5a63-92bb-52725b7ffb6c",
+            "object_relation": "filename",
+            "value": "/memfd:a (deleted)",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CONFIRMED StormBamboo VSHELL (elf); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+        "first_seen": "2026-12-09T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "ea991e29-3225-513f-b256-f63a570934e6",
+        "Attribute": [
+          {
+            "uuid": "a1f4062b-aeb1-5ecd-aeab-6cbaf261693f",
+            "object_relation": "sha256",
+            "value": "814690df4489151375df4a67d873df38c098375f20f42769c3f8d36b48ff9a30",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "8a3ae3fe-5927-5d64-bef7-5cb945a992ed",
+            "object_relation": "filename",
+            "value": "D:/auto_black_abuse/resources/unzipped/20261215_073846_2026-",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CONFIRMED StormBamboo VSHELL (macho); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+        "first_seen": "2026-12-08T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "a9b1cb55-d64d-58c9-ba4e-f1d9c6e966e2",
+        "Attribute": [
+          {
+            "uuid": "e3467a58-7b3e-5759-8c83-54cf1574b340",
+            "object_relation": "sha256",
+            "value": "338f7f5ba0d4e0596b67ffa96220aee8a8ab536683fbb599a22b80aa0958cf4b",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "6d4c7f6f-baed-524f-8e40-f2d6d52646b1",
+            "object_relation": "filename",
+            "value": "D:/auto_black_abuse/resources/unzipped/20261211_055812_2026-",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CONFIRMED StormBamboo VSHELL (elf); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+        "first_seen": "2026-12-08T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "3116095a-f5a6-52cb-9e01-a7f14812c6d8",
+        "Attribute": [
+          {
+            "uuid": "80bde31d-ede1-5bf6-820b-aaf2beb92397",
+            "object_relation": "sha256",
+            "value": "62e3bc68f843ccd7a8087c4640f7c8f0d5e75f5678c5832ecd1a7ce202f0dce2",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "8284b1f8-d476-54c6-a97a-d11c98141823",
+            "object_relation": "filename",
+            "value": "tcp_stager_darwin_arm64",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CONFIRMED StormBamboo VSHELL (macho); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+        "first_seen": "2026-12-09T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "77bece16-49b4-5be6-889e-7a09ac45d4c4",
+        "Attribute": [
+          {
+            "uuid": "d186d963-5d69-59a3-984c-ed30778493dd",
+            "object_relation": "sha256",
+            "value": "2b1633701fa880944982b3309a4bf96e053691425e75464837af5924abd4f847",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "eac30065-aac8-5eba-8d53-7aa2b6054991",
+            "object_relation": "filename",
+            "value": "2b1633701fa88094.elf",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CONFIRMED StormBamboo VSHELL (elf); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+        "first_seen": "2026-12-08T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "5f5a94db-321e-5f29-a554-c2ed97d81d18",
+        "Attribute": [
+          {
+            "uuid": "66af5bae-262d-57d0-bcd2-3ada3034ceff",
+            "object_relation": "sha256",
+            "value": "df1b629b8203823719bcc1116b213c28e6ccb331c9fb7bf021a81fff502c032d",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "aefdd680-381c-53dc-a057-1e63218d8ddb",
+            "object_relation": "filename",
+            "value": "/memfd:a (deleted)",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CONFIRMED StormBamboo VSHELL (elf); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+        "first_seen": "2026-12-08T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "758e2feb-a307-5142-8d15-62b5372c93a0",
+        "Attribute": [
+          {
+            "uuid": "c377dc44-d5fd-521e-a541-2256814fc92f",
+            "object_relation": "sha256",
+            "value": "d9f156ecfa9d61af4729ac99112a06f0138dae26943029b36ecdf5a8ab421642",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "efac2307-4547-56f2-aced-d9d027c7387f",
+            "object_relation": "filename",
+            "value": "systemd-sms",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CONFIRMED StormBamboo VSHELL (elf); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+        "first_seen": "2026-07-19T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "e26ffb39-9902-52e0-b65d-187cd1ebcf2b",
+        "Attribute": [
+          {
+            "uuid": "faefa719-2a65-57d6-9aee-bfa6098e2549",
+            "object_relation": "sha256",
+            "value": "e48c48a8472aee89d4602fa4b118ac6349f54522d985c97abd997bc0407905fb",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "e43a035f-6f56-54e7-928a-d5e082fc8b5e",
+            "object_relation": "filename",
+            "value": "/memfd:a (deleted)",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CONFIRMED StormBamboo VSHELL (elf); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+        "first_seen": "2026-12-08T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "5b910a91-c782-5231-9a98-6f130d0d8d19",
+        "Attribute": [
+          {
+            "uuid": "fe62b077-bf66-51ac-b38d-eaeefc371d14",
+            "object_relation": "sha256",
+            "value": "6331b14359cc4b4c09176c4c1f808600cc4ed034693561a0aee073b5886e2d0a",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "7e36dc84-0f81-5bfe-84ea-e38a21d81924",
+            "object_relation": "filename",
+            "value": "6331b14359cc4b4c.elf",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CONFIRMED StormBamboo VSHELL (elf); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+        "first_seen": "2026-12-09T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "669a8eab-0831-55c8-abc3-03f9308aad61",
+        "Attribute": [
+          {
+            "uuid": "9374b5e2-b12e-5619-a4ed-8540b0c61045",
+            "object_relation": "sha256",
+            "value": "ddea411357e2f3db30914a142b29705ca02abf25720586567f94f441fa5456a3",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "c5a1c570-5c86-5cfa-8ddf-ed6152cb0fea",
+            "object_relation": "filename",
+            "value": "ddea411357e2f3db.elf",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CONFIRMED StormBamboo VSHELL (elf); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+        "first_seen": "2026-12-09T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "edeef241-c7d5-591c-bc81-62cf42c75f8f",
+        "Attribute": [
+          {
+            "uuid": "40efb1e6-c0e0-5eaf-ab64-5ede493e5931",
+            "object_relation": "sha256",
+            "value": "21f86e4abb7cb3d34995ee3822b4d3d1c3c884c51da2c683db6550670c2f908e",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "3a9dab6e-a5e8-54a3-88fa-6702b68a32fc",
+            "object_relation": "filename",
+            "value": "21f86e4abb7cb3d3.elf",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CONFIRMED StormBamboo VSHELL (elf); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+        "first_seen": "2026-12-09T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "85d0ce57-6659-585f-9322-e60d0b6619e8",
+        "Attribute": [
+          {
+            "uuid": "793704ad-82d1-53bd-a31a-9b40a81adc4d",
+            "object_relation": "sha256",
+            "value": "2c7e2496bdfe2897b4ed6ce359805e4a13e2de925d475ca7648ae8e3be57427e",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "d3f8488d-5993-54e5-8881-1b7a7df777e2",
+            "object_relation": "filename",
+            "value": "/memfd:a (deleted)",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CONFIRMED StormBamboo VSHELL (elf); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+        "first_seen": "2026-12-09T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "88c8298f-cc71-50d9-b810-ae9004e8071b",
+        "Attribute": [
+          {
+            "uuid": "50851836-bb4a-5e5b-a1df-57f95f6bb5ca",
+            "object_relation": "sha256",
+            "value": "5fef781694f92cb70c9c4b32f470b89fbd95719865f8b30f19b05d76eb695cc2",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "529a4cb1-e2e6-5733-9d7a-c72291ff858e",
+            "object_relation": "filename",
+            "value": "/memfd:a (deleted)",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CONFIRMED StormBamboo VSHELL (elf); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+        "first_seen": "2026-12-08T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "0e821fda-4ffa-5701-bac6-f8e0fd1ac175",
+        "Attribute": [
+          {
+            "uuid": "b9af3d21-17ca-5a17-a355-095d8f7cbcba",
+            "object_relation": "sha256",
+            "value": "eeee11a796a768b693d68ce3388e32c55b8c14bd3f5ef361400582dcaea30613",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "1761b934-6df9-58cd-8ed4-18fc4c992979",
+            "object_relation": "filename",
+            "value": "memfd_a (deleted)",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CONFIRMED StormBamboo VSHELL (elf); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+        "first_seen": "2026-12-09T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "e8fc86fc-53f0-50ad-98a6-ce2517220a78",
+        "Attribute": [
+          {
+            "uuid": "5f0d25cd-65f1-58b7-b6cf-3c3ae9ef4f8d",
+            "object_relation": "sha256",
+            "value": "93c6e1c086a875c23493c4468311860ea2445139d96c153f6626633bae49da0a",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "db9d1f1c-56f4-5f84-8686-7ab4805fa668",
+            "object_relation": "filename",
+            "value": "windows.bat",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CONFIRMED StormBamboo VSHELL (bat); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+        "first_seen": "2026-12-09T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "42a484e8-4396-5970-8323-fd93bb25a7ca",
+        "Attribute": [
+          {
+            "uuid": "66291e8f-d9a9-5b12-afff-5b1e765f573f",
+            "object_relation": "sha256",
+            "value": "8a849239c122d0fb769216541bcc7245e6fce19e7eb861dfcf9feb3bb98a773f",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "0b945634-64bd-596c-afe4-e6af85a57b20",
+            "object_relation": "filename",
+            "value": "windows_i386.exe",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CANDIDATE (peexe); tied to C2 92.38.178.53 by VT relationship, beacon not confirmed",
+        "first_seen": "2026-12-08T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "a487abea-4d30-5509-92d5-ccb251ac7a24",
+        "Attribute": [
+          {
+            "uuid": "97855463-9f51-5c28-a195-7971fb43dc07",
+            "object_relation": "sha256",
+            "value": "9f14151c038fd8d03989874a7e9384719c017f4edd7ad4f1eca98e2c6688505e",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "f6d01882-f32d-5ee8-ad43-a56b6feb6f35",
+            "object_relation": "filename",
+            "value": "-",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CANDIDATE (peexe); tied to C2 92.38.178.53 by VT relationship, beacon not confirmed",
+        "first_seen": "2026-12-08T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "aee44c66-8593-5553-8dfd-d0e7cc86b7cd",
+        "Attribute": [
+          {
+            "uuid": "df0730cb-83d5-5138-a00f-2cc3bc8354c1",
+            "object_relation": "sha256",
+            "value": "52dfb511ff4d1281a32c80a6156c7dccb345391a95fccd4f0d7ce7e5326f51e6",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "94c0c998-319b-590a-9b16-42444242953d",
+            "object_relation": "filename",
+            "value": "-",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CANDIDATE (peexe); tied to C2 92.38.178.53 by VT relationship, beacon not confirmed",
+        "first_seen": "2026-12-08T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "1802edfb-1c6d-575b-a8a5-319765099fb8",
+        "Attribute": [
+          {
+            "uuid": "1f1bd82f-7bf5-5faf-b389-c67520dff3d0",
+            "object_relation": "sha256",
+            "value": "b22ee23e8f1acd4e2d9426aa4beefea063da18f78fbb6b60beb29307a4fa4661",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "9cc80fbb-9dcb-54e8-b8da-e9b0f7ecf6ff",
+            "object_relation": "filename",
+            "value": "vt_upload_6cd71da5471d49eea9d5d9c942299c3b.bin",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CANDIDATE (pedll); tied to C2 92.38.178.53 by VT relationship, beacon not confirmed",
+        "first_seen": "2026-12-11T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "bfda31a9-2bb2-5167-94ae-1446422ad977",
+        "Attribute": [
+          {
+            "uuid": "5c90084a-8ba7-5a34-8f75-0a0a42aba679",
+            "object_relation": "sha256",
+            "value": "cb100ae3ac89925c729499a5c2b4ba61ed0bb96ee4140e0c5b1a71d5fdd5fd0f",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "d8d5a918-5452-5366-ae61-6a0e3b59805b",
+            "object_relation": "filename",
+            "value": "C:/Windows/ksr5ecy7c.exe",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CANDIDATE (peexe); tied to C2 92.38.178.53 by VT relationship, beacon not confirmed",
+        "first_seen": "2026-07-30T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "c774584c-3cef-5e37-8c72-26707b942062",
+        "Attribute": [
+          {
+            "uuid": "e94eec4e-7cbd-59b0-9513-2a768950d211",
+            "object_relation": "sha256",
+            "value": "115106a8b467df7634f6cbe4a8fa8c417ce141bc03cfc999ce9a156f3a16f9d5",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "8bad2b6f-d6b1-5ee1-8b71-3938505550cc",
+            "object_relation": "filename",
+            "value": "BitTorrent.exe",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CANDIDATE (peexe); tied to C2 92.38.178.53 by VT relationship, beacon not confirmed",
+        "first_seen": "2015-12-20T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "ff80f922-5440-5e99-86ba-ef931b0cdee4",
+        "Attribute": [
+          {
+            "uuid": "a24e9eca-256f-521f-947c-78df780105fc",
+            "object_relation": "sha256",
+            "value": "02a1e0038606f378b0f2aebac3250f5c54e0f47b462fb66278cb31bf3ffd5d06",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "08fe7a56-84cf-5e40-bac6-af48ce734221",
+            "object_relation": "filename",
+            "value": "linux.sh",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CANDIDATE (shell); tied to C2 92.38.178.53 by VT relationship, beacon not confirmed",
+        "first_seen": "2026-12-09T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "8fda398c-493e-5df1-bfc7-c946782e6e7e",
+        "Attribute": [
+          {
+            "uuid": "a99ae567-691d-545b-9bc6-91e732560df4",
+            "object_relation": "sha256",
+            "value": "90fac94419a2020ffa7a3b1ad7126e4c4c07bf0d93d4eb548bfd6ce5e69559f3",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "a063b6de-2e2c-596a-9fb1-88c741e2412b",
+            "object_relation": "filename",
+            "value": "linux.sh",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CANDIDATE (shell); tied to C2 92.38.178.53 by VT relationship, beacon not confirmed",
+        "first_seen": "2026-12-09T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "fc0920e4-a0a2-5770-9d03-d8f977d8b38f",
+        "Attribute": [
+          {
+            "uuid": "9b7183cb-f671-5e98-a60f-8e57cc8b7ba8",
+            "object_relation": "sha256",
+            "value": "6f93240467dc11da5d3b2abcb37f828c0ed5bb232b00d37472c7e0d79ee2bdad",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "5189aadc-fcb7-504f-8f4b-372018bf5724",
+            "object_relation": "filename",
+            "value": "linux.sh",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CANDIDATE (text); tied to C2 92.38.178.53 by VT relationship, beacon not confirmed",
+        "first_seen": "2026-12-09T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "964f655e-fa88-550b-b375-03387f52d10d",
+        "Attribute": [
+          {
+            "uuid": "ceb3a2d3-e368-5b61-96a9-4cf638191149",
+            "object_relation": "sha256",
+            "value": "dcfd6dda05a211788b23dffcbf93cb1c5834f06d48e3cfd5e2b2a64ef886f86b",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "ead1b7fc-e7dd-50a3-b213-86a0815136d9",
+            "object_relation": "filename",
+            "value": "-",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CANDIDATE (bat); tied to C2 92.38.178.53 by VT relationship, beacon not confirmed",
+        "first_seen": "2026-12-11T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "7a758b5e-7a31-5fc8-bbf4-fb4addd43623",
+        "Attribute": [
+          {
+            "uuid": "4de287ee-d1f5-59bd-96ce-13246797e423",
+            "object_relation": "sha256",
+            "value": "83b52e6d22bdefd7bab1bfabafeb87e38a9fd9b046d27fda851b8482d54c1b34",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "0d94e724-d070-5434-95dd-508a57b23053",
+            "object_relation": "filename",
+            "value": "windows.bat",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CANDIDATE (bat); tied to C2 92.38.178.53 by VT relationship, beacon not confirmed",
+        "first_seen": "2026-12-09T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "ddf71037-41c4-5e94-946a-431b0f58723f",
+        "Attribute": [
+          {
+            "uuid": "961ba984-4ee6-533f-80b8-cc0964fdf998",
+            "object_relation": "sha256",
+            "value": "89a9ba4041419654237e3292090d59185b23e1fbf75295910c1e382607cb1299",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "b2cd653f-d953-5694-8496-b30bdd70b1bf",
+            "object_relation": "filename",
+            "value": "7f8afa82c5c6.zip",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CANDIDATE (zip); tied to C2 92.38.178.53 by VT relationship, beacon not confirmed",
+        "first_seen": "2026-12-11T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "2538cf78-36e9-5ae0-b115-ef9753c0fdf8",
+        "Attribute": [
+          {
+            "uuid": "1dd64086-da77-51ec-9550-4c2251ffc057",
+            "object_relation": "sha256",
+            "value": "3453d4249c126e45117e9f10e8710069eb22283750479eb322e70f1e14d4790f",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "2e0a8307-dd73-5a9a-a3e2-8822aca0309a",
+            "object_relation": "filename",
+            "value": "2c2882fbba5a.zip",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CANDIDATE (zip); tied to C2 92.38.178.53 by VT relationship, beacon not confirmed",
+        "first_seen": "2026-12-11T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "4346e027-af9f-5806-8d25-3dd48733b14f",
+        "Attribute": [
+          {
+            "uuid": "e163ebac-556b-5712-99b9-ebb3d37f13b2",
+            "object_relation": "sha256",
+            "value": "9163af8b3eb9e7180f3daf18147cb56c1b6c26818da54b5d8f0467624e44c530",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "0cd90269-3af5-5038-8278-d04d88231a43",
+            "object_relation": "filename",
+            "value": "b1cc73ab5708.zip",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CANDIDATE (zip); tied to C2 92.38.178.53 by VT relationship, beacon not confirmed",
+        "first_seen": "2026-12-11T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "22af56ed-8273-5410-bef6-fe3c6aea8c64",
+        "Attribute": [
+          {
+            "uuid": "de00c397-8f36-5561-b7b8-f0b6b3039dc1",
+            "object_relation": "sha256",
+            "value": "23d32b79f3e71e41c2eb3d8811f58f72a2b6b5eb04c0981f16f61ab009945054",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": true,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "17baabf1-5121-5128-9622-caec1bf0908a",
+            "object_relation": "filename",
+            "value": "link.php",
+            "type": "filename",
+            "category": "Payload delivery",
+            "disable_correlation": true,
+            "to_ids": false
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "comment": "CANDIDATE (text); tied to C2 92.38.178.53 by VT relationship, beacon not confirmed",
+        "first_seen": "2010-01-06T00:00:00+00:00"
+      }
+    ],
+    "Tag": [
+      {
+        "name": "tlp:clear"
+      },
+      {
+        "name": "type:OSINT"
+      },
+      {
+        "name": "malware_classification:malware-category=\"Backdoor\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Hijack Execution Flow: DLL - T1574.001\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Masquerading: Match Legitimate Name or Location - T1036.005\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Obfuscated Files or Information - T1027\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Boot or Logon Autostart Execution: Registry Run Keys - T1547.001\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Application Layer Protocol: Web Protocols - T1071.001\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Encrypted Channel: Symmetric Cryptography - T1573.001\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Non-Application Layer Protocol - T1095\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Indicator Removal: Clear Command History - T1070.003\""
+      }
+    ],
+    "info": "Two Paths, One DLL: a Rust VSHELL loader and its dormant HTTPS backdoor (StormBamboo)",
+    "date": "2026-12-15",
+    "threat_level_id": "2",
+    "analysis": "2",
+    "distribution": "3",
+    "published": false
+  }
+}

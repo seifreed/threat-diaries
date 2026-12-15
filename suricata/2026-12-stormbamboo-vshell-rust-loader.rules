@@ -1,0 +1,45 @@
+# StormBamboo - Suricata rules for the Rust mpclient.dll backdoor and VSHELL stager
+# Derived from static RE (report/REVERSING.md). Not in Volexity's published IOC set.
+# ref: https://www.volexity.com/blog/2026/12/10/stormbamboo-exploits-a-disaster-in-nepal-for-targeted-spear-phishing/
+
+# 1) Rust backdoor native C2: HTTPS POST to /api/v1/beacon with JSON body.
+#    (TLS-wrapped in the wild; this HTTP rule catches plaintext/decrypted or misconfigured hosts.)
+alert http any any -> any any (msg:"StormBamboo Rust mpclient backdoor C2 POST /api/v1/beacon"; \
+    flow:established,to_server; http.method; content:"POST"; \
+    http.uri; content:"/api/v1/beacon"; \
+    http.user_agent; content:"Mozilla/5.0 (Windows NT 10.0|3B| Win64|3B| x64) AppleWebKit/537.36"; endswith; \
+    http.request_body; content:"|22|type|22 3a 22|beacon|22|"; \
+    classtype:trojan-activity; sid:3026121501; rev:1; metadata:actor StormBamboo;)
+
+# 2) Beacon JSON body marker alone (lower-UA dependence)
+alert http any any -> any any (msg:"StormBamboo Rust backdoor beacon JSON body type:beacon"; \
+    flow:established,to_server; http.request_body; content:"|22|type|22 3a 22|beacon|22 7d|"; \
+    http.uri; content:"/api/v1/beacon"; \
+    classtype:trojan-activity; sid:3026121502; rev:1; metadata:actor StormBamboo;)
+
+# 3) Known VSHELL C2 host (shared by the Windows Rust-staged VSHELL and the Linux VSHELL packer)
+alert ip any any -> 92.38.178.53 any (msg:"StormBamboo VSHELL C2 92.38.178.53"; \
+    classtype:trojan-activity; sid:3026121503; rev:1; metadata:actor StormBamboo;)
+
+# 4) VSHELL stager-fetch URL + the EXACT space-mangled Firefox UA seen on the wire.
+#    NB: the UA carries literal spaces ("Geck o/2010 0101 F irefox"); the clean
+#    "Gecko/20100101 Firefox/48.0" does NOT appear in the request. This weird UA is a
+#    VSHELL trait seen across other samples, so pair it with the URI, not treat it as unique.
+alert http any any -> any any (msg:"StormBamboo VSHELL stager-fetch URL + mangled Firefox UA"; \
+    flow:established,to_server; http.method; content:"GET"; \
+    http.uri; content:"/?a="; startswith; content:"&t=ws_&p="; distance:0; \
+    http.user_agent; content:"Geck o/2010 0101 F irefox"; \
+    classtype:trojan-activity; sid:3026121504; rev:1; metadata:actor StormBamboo;)
+
+# 5) The mangled VSHELL Firefox UA alone (broad; corroborate with destination 92.38.178.53).
+alert http any any -> any any (msg:"VSHELL mangled Firefox UA (corroborate with dest)"; \
+    flow:established,to_server; http.user_agent; content:"Geck o/2010 0101 F irefox"; \
+    classtype:trojan-activity; sid:3026121505; rev:1; metadata:note generic-vshell-ua;)
+
+# 6) GENERIC: WebSocket upgrade to /ws. On its own this matches benign WebSocket apps;
+#    only treat as suspicious together with destination 92.38.178.53 (rule 3).
+alert http any any -> 92.38.178.53 any (msg:"VSHELL WebSocket /ws upgrade to known C2 (low-spec)"; \
+    flow:established,to_server; http.method; content:"GET"; \
+    http.uri; content:"/ws"; \
+    http.header; content:"Upgrade|3a| websocket"; nocase; \
+    classtype:trojan-activity; sid:3026121506; rev:1; metadata:note needs-dest-context;)

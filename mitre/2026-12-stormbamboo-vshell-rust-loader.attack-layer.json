@@ -1,0 +1,216 @@
+{
+  "name": "Two Paths, One DLL: a Rust VSHELL loader and its dormant HTTPS backdoor (StormBamboo)",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Additive analysis to Volexity's 2026-12-10 StormBamboo report. A fake Windows Defender mpclient.dll is a bespoke Rust loader that DLL-proxies the genuine mpclient_real.dll and RC4-decrypts (key Rust_WhiteBlack_2026_K8s_BD!) an embedded 2,100-byte VSHELL stager; a second, length-gated branch implements an HTTPS /api/v1/beacon backdoor that this build does not reach (dormant). The same actor runs cross-platform VSHELL (Windows/Linux/macOS) from one C2, 92.38.178.53, on ports 65532/65533 with stager URLs GET /?a=<arch>&h=<ip>&t=ws_&p=<port>. Static RE recovered a Linux implant fingerprint (build path /home/vbccsb, guard files log_de.log/log_de-0.log, HISTFILE=/tmp/.del anti-forensics) tied together in one path-builder routine; this is a VSHELL-family (builder) fingerprint, not actor-exclusive.\n\nAuthor: Marc Rivero Lopez | @seifreed. Article: https://medium.com/@seifreed/reversing-a-vshell-loader-and-its-dormant-https-backdoor-71023fbbf35b",
+  "filters": {
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ]
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1574.001",
+      "tactic": "stealth",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "Fake Defender mpclient.dll side-loaded by MpDlpService.exe; proxies 241 exports to mpclient_real.dll",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1574/001"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1574.001",
+      "tactic": "execution",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "Fake Defender mpclient.dll side-loaded by MpDlpService.exe; proxies 241 exports to mpclient_real.dll",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1574/001"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1036.005",
+      "tactic": "stealth",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "Poses as Windows Defender mpclient.dll in %ProgramData%\\Microsoft\\Credentials",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1036/005"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1027",
+      "tactic": "stealth",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "Embedded VSHELL stager RC4-encrypted (key Rust_WhiteBlack_2026_K8s_BD!); Linux Go image UPX-packed and Garble-obfuscated",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1027"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1547.001",
+      "tactic": "persistence",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "Run value SecurityHealth (masquerade) pointing at the install dir",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1547/001"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1547.001",
+      "tactic": "privilege-escalation",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "Run value SecurityHealth (masquerade) pointing at the install dir",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1547/001"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1071.001",
+      "tactic": "command-and-control",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "Stager fetch GET /?a=<arch>&h=<ip>&t=ws_&p=<port> HTTP/1.1; dormant /api/v1/beacon JSON branch",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1071/001"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1573.001",
+      "tactic": "command-and-control",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "Config AES-128-CBC (key=IV=MD5(salt)); traffic AES-256-GCM, key = ASCII-hex of MD5(salt)",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1573/001"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1095",
+      "tactic": "command-and-control",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "smux-multiplexed WebSocket (ws://92.38.178.53:65533/ws) after HTTP upgrade",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1095"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1070.003",
+      "tactic": "stealth",
+      "score": 1,
+      "color": "#e60d0d",
+      "comment": "HISTFILE=/tmp/.del to divert shell history (Linux implant)",
+      "enabled": true,
+      "showSubtechniques": true,
+      "links": [
+        {
+          "label": "ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1070/003"
+        }
+      ]
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ffffff",
+      "#e60d0d"
+    ],
+    "minValue": 0,
+    "maxValue": 1
+  },
+  "legendItems": [
+    {
+      "label": "Observed in this campaign",
+      "color": "#e60d0d"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "author",
+      "value": "Marc Rivero Lopez | @seifreed"
+    },
+    {
+      "name": "article",
+      "value": "https://medium.com/@seifreed/reversing-a-vshell-loader-and-its-dormant-https-backdoor-71023fbbf35b"
+    },
+    {
+      "name": "date",
+      "value": "2026-12-15"
+    }
+  ],
+  "links": [
+    {
+      "label": "Article",
+      "url": "https://medium.com/@seifreed/reversing-a-vshell-loader-and-its-dormant-https-backdoor-71023fbbf35b"
+    }
+  ],
+  "showTacticRowBackground": true,
+  "tacticRowBackground": "#dddddd",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false,
+  "selectVisibleTechniques": false
+}

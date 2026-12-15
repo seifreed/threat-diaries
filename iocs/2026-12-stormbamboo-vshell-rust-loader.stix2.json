@@ -1,0 +1,1836 @@
+{
+    "type": "bundle",
+    "id": "bundle--1aaeb2bf-6632-5e8d-8461-62353d8bf0e0",
+    "objects": [
+        {
+            "type": "marking-definition",
+            "spec_version": "2.1",
+            "id": "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9",
+            "created": "2017-01-20T00:00:00.000Z",
+            "definition_type": "tlp",
+            "name": "TLP:WHITE",
+            "definition": {
+                "tlp": "white"
+            }
+        },
+        {
+            "type": "identity",
+            "spec_version": "2.1",
+            "id": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "Marc Rivero Lopez | @seifreed",
+            "identity_class": "individual"
+        },
+        {
+            "type": "malware",
+            "spec_version": "2.1",
+            "id": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "VSHELL / Rust mpclient.dll loader",
+            "description": "Chinese VSHELL C2 framework delivered cross-platform. On Windows via a Rust loader that masquerades as Defender mpclient.dll (DLL-proxy of mpclient_real.dll, RC4-staged). On Linux and macOS via UPX/stager builds that beacon to the same C2. Config AES-128-CBC (key=IV=MD5(salt)), traffic AES-256-GCM over smux-multiplexed WebSocket.",
+            "malware_types": [
+                "trojan",
+                "backdoor",
+                "loader"
+            ],
+            "is_family": true,
+            "aliases": [
+                "VShell",
+                "V-Shell"
+            ],
+            "first_seen": "2010-01-06T00:00:00Z",
+            "architecture_execution_envs": [
+                "x86",
+                "x64",
+                "arm64"
+            ],
+            "implementation_languages": [
+                "c++",
+                "objective-c"
+            ],
+            "labels": [
+                "trojan",
+                "backdoor",
+                "loader"
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--72058c32-9e1f-5ed3-909d-412a687aa2ed",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: mpclient.dll",
+            "description": "Rust mpclient.dll backdoor (fake Defender DLL; RC4-staged VSHELL; dormant /api/v1/beacon branch)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = 'c649f6d7b901fe3dde81501eff6b88c23d33019a469069bf4649d4f376e7fa7e']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-07-01T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--382a3a45-5cbd-502b-b9d8-4692d4183bc7",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: ws_linux_amd64",
+            "description": "Linux VSHELL loader (UPX-packed Go image)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = 'd6d2f1a6985e2e612d2e85bb0f8d63939ff4c787b10f896bd17f010431f45272']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-08-03T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--6b58df4a-8301-5984-98bc-479dc387de25",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: video.zip",
+            "description": "Delivery archive tied to the same C2",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = '9709e70329e5a61a9e7dc2da0417cd11eadfd2950316225139302cd784f21d5e']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-07-30T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--13f969d6-3f86-5d70-bac0-c53ca851968d",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: lantern_x64.exe",
+            "description": "Lantern-VPN decoy tied to the same C2 (historical, 2022)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = 'e549f55575cb8f30c6ac9f85bff5170db21df57d47982f92f0d9ab7333d22dac']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2022-10-22T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--d37de0b1-dda2-51d0-bc77-3f2297d04eed",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: windows_i386.exe",
+            "description": "CONFIRMED StormBamboo VSHELL (peexe); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = '1a8b6fc73600b7f697f527fc7992cedecb5227804cdbfcd86adc3a7db49d17f2']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-08T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--3cdd5571-7114-5f1e-b6cd-234af49dd008",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: windows_i386.exe",
+            "description": "CONFIRMED StormBamboo VSHELL (peexe); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = 'e97a8bb6294fddc3ccf3caafc86bd0a11b1d8b06d5a088d6d66840ce261e602a']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-08T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--5ef22041-5c1d-5012-9ae7-142051a24ecf",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: bc9ace60c117c8ce85080b54e35011ef1e6ae4dc7e68f33fa93bebce7386",
+            "description": "CONFIRMED StormBamboo VSHELL (peexe); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = 'bc9ace60c117c8ce85080b54e35011ef1e6ae4dc7e68f33fa93bebce7386f125']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-08T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--f111b3a6-150e-5741-84f0-5254149604a0",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: vt_upload_c468c21386304fe6aa1f860e5321df53.bin",
+            "description": "CONFIRMED StormBamboo VSHELL (peexe); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = '59998eb68d11cffe0743bc88404154f7987a173242145dd037dc7ad7f6f2e629']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-08T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--9cab2deb-fe4b-5abe-a105-141aae0fd4e5",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: vt_upload_68c9607cb10a442f8d135c537506302a.bin",
+            "description": "CONFIRMED StormBamboo VSHELL (peexe); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = '756593c7e22fedc41dd4fea62918f97f5ec3734b2ccf466dcdb8b9f646542b06']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-11T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--c3cf9416-a444-5ce2-8298-516d1b3ebe60",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: C:/Windows/x7437t4p.exe",
+            "description": "CONFIRMED StormBamboo VSHELL (peexe); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = '69fb1d5470c5f96f14b4f27fcc0ad87a632e4d6cb4ce77b4b2fee6573169413b']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-02-10T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--aad643c6-d874-5f7e-a1cd-58afbea02b6b",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: windows_i386.exe",
+            "description": "CONFIRMED StormBamboo VSHELL (peexe); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = '17e4c676c78a3a61fe98544222924152759afb0c5e3105897396984484c07b7c']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-08T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--e310e2f4-7985-5a0b-b768-088547c21d10",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: C:/Windows/s1moxxt7g.exe",
+            "description": "CONFIRMED StormBamboo VSHELL (peexe); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = '396e07a757b1b8d3df340829423011575097217d33806f6c30b3dee62809b786']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-08T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--63d42946-0544-5966-9fb4-8d0788d7ca4b",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: windows_amd64.exe",
+            "description": "CONFIRMED StormBamboo VSHELL (peexe); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = '6bc06e8e81f386031188ca010baa4ea804029b11fd4e6cfd7b2740b5f0f87155']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-09T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--11905e39-d297-5912-bee9-22e73fdd40aa",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: D:/auto_black_abuse/resources/unzipped/20261213_061212_2026-",
+            "description": "CONFIRMED StormBamboo VSHELL (elf); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = 'b1cc73ab5708c03d0a5ba64945b9a1d98d0834f1f887086dd6d214f1fc97792a']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-08T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--c7bc6d90-86e2-5257-8494-66c6fc16b9a2",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: windows_amd64.exe",
+            "description": "CONFIRMED StormBamboo VSHELL (peexe); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = 'd85549d0e7382b616de68560e665d95a7f25b56dfcedd936f43bea60a585abae']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-09T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--bc6499e3-e69b-5958-8ccc-c881466049a0",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: C:/Windows/f5mwy2g3s.exe",
+            "description": "CONFIRMED StormBamboo VSHELL (peexe); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = '2395bce7c4847ce716ae042b61598f4c8c6fe1b17374ba92a6a51955d761a5be']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-02-10T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--f6ed2749-2945-5f42-8b70-b9990f6017c0",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: 2c2882fbba5a7a257b2120eecbe948b67db03ab9b7bf0e6126419985a4aa",
+            "description": "CONFIRMED StormBamboo VSHELL (elf); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = '2c2882fbba5a7a257b2120eecbe948b67db03ab9b7bf0e6126419985a4aa7f4e']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-08T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--35bd1b4c-8bfe-5547-95f5-37f128eb2f8b",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: -",
+            "description": "CONFIRMED StormBamboo VSHELL (peexe); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = '127fc2ddfa5e459277241b5f261f1ef53572650f00fd7a7e5288c76a81999805']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-02-10T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--e25c0010-be3e-591b-b700-2543cc67ffda",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: D:/auto_black_abuse/resources/unzipped/20261213_061212_2026-",
+            "description": "CONFIRMED StormBamboo VSHELL (elf); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = '7f8afa82c5c696a37295f1cacd9c5e9187170335f76429f5aecbdc0340c3a971']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-08T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--0d371d93-e063-53bd-afa7-2c3a909ea7e8",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: -",
+            "description": "CONFIRMED StormBamboo VSHELL (macho); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = '6532b21fd5b2eef75d0177e21061631f249d6b3392334b762dee5f826061c2eb']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-10T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--6bebf1f6-a365-5c1b-af30-fd0491065c71",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: -",
+            "description": "CONFIRMED StormBamboo VSHELL (macho); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = 'eb9e31c9f68ab4b4e2bc330f10329b196046775ecfc0508557c357a2c45ba1c4']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-10T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--a6bad68b-48d1-5025-9625-eca6a2d6d611",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: ws_stager_darwin_arm64",
+            "description": "CONFIRMED StormBamboo VSHELL (macho); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = '952a364d8f7b8504e6e339cd58e063a243f86d025b8b263f566fa3708911aa91']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-08T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--61dc5e2c-33a8-5219-93a4-8329f72aaa31",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: /memfd:a (deleted)",
+            "description": "CONFIRMED StormBamboo VSHELL (elf); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = 'eefaefe01066edd8054372f750edf3ded1f5b4320534c3866eead31aa4e09c46']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-09T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--22d2a763-0fb3-5209-be8d-693e43fdc5ae",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: D:/auto_black_abuse/resources/unzipped/20261215_073846_2026-",
+            "description": "CONFIRMED StormBamboo VSHELL (macho); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = '814690df4489151375df4a67d873df38c098375f20f42769c3f8d36b48ff9a30']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-08T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--3f16f280-88c2-57c8-a02a-525917473cbd",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: D:/auto_black_abuse/resources/unzipped/20261211_055812_2026-",
+            "description": "CONFIRMED StormBamboo VSHELL (elf); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = '338f7f5ba0d4e0596b67ffa96220aee8a8ab536683fbb599a22b80aa0958cf4b']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-08T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--f605474a-62e1-5393-8722-463f53797dfe",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: tcp_stager_darwin_arm64",
+            "description": "CONFIRMED StormBamboo VSHELL (macho); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = '62e3bc68f843ccd7a8087c4640f7c8f0d5e75f5678c5832ecd1a7ce202f0dce2']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-09T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--d698efd4-fa9a-59c7-8277-f554e6fa3138",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: 2b1633701fa88094.elf",
+            "description": "CONFIRMED StormBamboo VSHELL (elf); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = '2b1633701fa880944982b3309a4bf96e053691425e75464837af5924abd4f847']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-08T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--f2ce5a15-5109-50fb-948c-159ec33b8f69",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: /memfd:a (deleted)",
+            "description": "CONFIRMED StormBamboo VSHELL (elf); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = 'df1b629b8203823719bcc1116b213c28e6ccb331c9fb7bf021a81fff502c032d']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-08T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--d40313d6-15aa-5a9e-8668-e4ca889820d0",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: systemd-sms",
+            "description": "CONFIRMED StormBamboo VSHELL (elf); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = 'd9f156ecfa9d61af4729ac99112a06f0138dae26943029b36ecdf5a8ab421642']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-07-19T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--aac8d7f9-64b8-5a38-b899-f0ef9656886e",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: /memfd:a (deleted)",
+            "description": "CONFIRMED StormBamboo VSHELL (elf); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = 'e48c48a8472aee89d4602fa4b118ac6349f54522d985c97abd997bc0407905fb']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-08T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--371e3a1f-97a3-5bc9-aa95-7de4e3e2228d",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: 6331b14359cc4b4c.elf",
+            "description": "CONFIRMED StormBamboo VSHELL (elf); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = '6331b14359cc4b4c09176c4c1f808600cc4ed034693561a0aee073b5886e2d0a']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-09T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--214dd384-63d0-5dbe-b367-fcce2c0ea0c5",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: ddea411357e2f3db.elf",
+            "description": "CONFIRMED StormBamboo VSHELL (elf); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = 'ddea411357e2f3db30914a142b29705ca02abf25720586567f94f441fa5456a3']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-09T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--8cc7dca5-b68d-5638-99ed-896f81bd70b7",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: 21f86e4abb7cb3d3.elf",
+            "description": "CONFIRMED StormBamboo VSHELL (elf); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = '21f86e4abb7cb3d34995ee3822b4d3d1c3c884c51da2c683db6550670c2f908e']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-09T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--7355f027-7fdd-540a-9727-3202d5e3dd51",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: /memfd:a (deleted)",
+            "description": "CONFIRMED StormBamboo VSHELL (elf); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = '2c7e2496bdfe2897b4ed6ce359805e4a13e2de925d475ca7648ae8e3be57427e']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-09T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--32e7a0d6-bc9e-56d4-870d-73b4e550faa9",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: /memfd:a (deleted)",
+            "description": "CONFIRMED StormBamboo VSHELL (elf); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = '5fef781694f92cb70c9c4b32f470b89fbd95719865f8b30f19b05d76eb695cc2']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-08T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--8b3a03c5-400f-5282-b45e-e446dbe99809",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: memfd_a (deleted)",
+            "description": "CONFIRMED StormBamboo VSHELL (elf); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = 'eeee11a796a768b693d68ce3388e32c55b8c14bd3f5ef361400582dcaea30613']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-09T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--f57626b7-603e-52dc-aecb-eea797c37a70",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "sha256: windows.bat",
+            "description": "CONFIRMED StormBamboo VSHELL (bat); tied to C2 92.38.178.53:65532/65533 (beacon verified)",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'SHA-256' = '93c6e1c086a875c23493c4468311860ea2445139d96c153f6626633bae49da0a']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-09T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--efa9345f-84f2-51cb-9d5b-ab77a6ffc302",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "ip: 92.38.178.53",
+            "description": "VSHELL C2 (G-Core Labs, JP, AS202422); shared/multi-tenant host, verify before blocking",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[ipv4-addr:value = '92.38.178.53']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-02-10T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--bbdeb06f-b9bf-5388-bcb2-39da6a76bb00",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "ip:port: 92.38.178.53:65532",
+            "description": "VSHELL stager-fetch port",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[network-traffic:dst_ref.type = 'ipv4-addr' AND network-traffic:dst_ref.value = '92.38.178.53' AND network-traffic:dst_port = 65532]",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-02-10T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--488eab69-5c9a-5a3e-8ea3-6b7d81bb464a",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "ip:port: 92.38.178.53:65533",
+            "description": "VSHELL implant WebSocket port",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[network-traffic:dst_ref.type = 'ipv4-addr' AND network-traffic:dst_ref.value = '92.38.178.53' AND network-traffic:dst_port = 65533]",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-02-10T00:00:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--770d9485-7f5a-5709-a784-cfdd7b57e143",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--72058c32-9e1f-5ed3-909d-412a687aa2ed",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--310dc2f2-9878-5109-8652-5580a3db86d7",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--382a3a45-5cbd-502b-b9d8-4692d4183bc7",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--8180c613-fa87-5305-8476-3332532b0daf",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--6b58df4a-8301-5984-98bc-479dc387de25",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--ad24504a-c0e1-5e53-810b-6a2253a5180e",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--13f969d6-3f86-5d70-bac0-c53ca851968d",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--96363e85-cd46-5679-9713-a89f33bf6848",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--d37de0b1-dda2-51d0-bc77-3f2297d04eed",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--b5d4eb96-4995-5b04-bcff-869cf3175d3b",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--3cdd5571-7114-5f1e-b6cd-234af49dd008",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--f48c1573-0e23-5cc1-b147-ed44af4b6fbb",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--5ef22041-5c1d-5012-9ae7-142051a24ecf",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--d833ae44-b6ad-5108-acec-5c7949860772",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--f111b3a6-150e-5741-84f0-5254149604a0",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--0df13306-e31c-5b9c-b491-f5de33889724",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--9cab2deb-fe4b-5abe-a105-141aae0fd4e5",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--53bbadd3-2505-5773-852b-0bfe263c8288",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--c3cf9416-a444-5ce2-8298-516d1b3ebe60",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--02fd7660-bcb9-5845-8f32-8fed4b798832",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--aad643c6-d874-5f7e-a1cd-58afbea02b6b",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--492ea91f-20f2-54fd-9b9b-91890f845662",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--e310e2f4-7985-5a0b-b768-088547c21d10",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--5eede312-6ab7-5c00-9561-7b6c7e838273",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--63d42946-0544-5966-9fb4-8d0788d7ca4b",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--98ac4b3a-1992-5271-b0aa-660d0a2f178e",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--11905e39-d297-5912-bee9-22e73fdd40aa",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--b765ca9e-8326-5f73-b684-db154ad0c996",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--c7bc6d90-86e2-5257-8494-66c6fc16b9a2",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--baa3cd31-f26d-5ca1-b4ad-b40fd96d3d06",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--bc6499e3-e69b-5958-8ccc-c881466049a0",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--7962b686-3ba2-5ac9-a779-8da9bc660cbc",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--f6ed2749-2945-5f42-8b70-b9990f6017c0",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--91c3a191-51c3-5e16-89e0-09c9512dff81",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--35bd1b4c-8bfe-5547-95f5-37f128eb2f8b",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--aeaf7846-95b3-5636-8f7a-7723ab0a60b1",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--e25c0010-be3e-591b-b700-2543cc67ffda",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--41ede791-fab9-501d-a4dc-4d228bd7f4f0",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--0d371d93-e063-53bd-afa7-2c3a909ea7e8",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--406f2fd1-cafc-56d0-9371-d4449693fd53",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--6bebf1f6-a365-5c1b-af30-fd0491065c71",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--1044e20f-d0de-5545-b8c4-c85b087151ef",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--a6bad68b-48d1-5025-9625-eca6a2d6d611",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--7770cc44-5582-5f40-ba1d-ff09ecb204aa",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--61dc5e2c-33a8-5219-93a4-8329f72aaa31",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--2dd55c07-0539-5bbd-868c-a63fbbaa2e29",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--22d2a763-0fb3-5209-be8d-693e43fdc5ae",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--d0427452-3444-5045-9750-ae3e54d33b12",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--3f16f280-88c2-57c8-a02a-525917473cbd",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--62c0145d-873c-572b-9dd9-97bd49fa5507",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--f605474a-62e1-5393-8722-463f53797dfe",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--f65ebb58-1991-5fe7-8dde-19490910be11",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--d698efd4-fa9a-59c7-8277-f554e6fa3138",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--65019742-e48e-58ad-9887-bf368c860dfc",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--f2ce5a15-5109-50fb-948c-159ec33b8f69",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--7d067ac8-c2cb-54d4-9884-fb1edb3eb41e",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--d40313d6-15aa-5a9e-8668-e4ca889820d0",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--6a41bb9a-4eea-5995-ae2d-f710ba47a477",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--aac8d7f9-64b8-5a38-b899-f0ef9656886e",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--a1221f56-3ab9-5a0a-860c-441437240ddb",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--371e3a1f-97a3-5bc9-aa95-7de4e3e2228d",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--c3c39574-ccdf-5c7d-a5c0-c7b1bde21176",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--214dd384-63d0-5dbe-b367-fcce2c0ea0c5",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--cbf85cec-e7b1-5992-8194-f754846eacce",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--8cc7dca5-b68d-5638-99ed-896f81bd70b7",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--343312ce-9b83-54d5-bfe3-8ae70d040814",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--7355f027-7fdd-540a-9727-3202d5e3dd51",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--47293022-c2e8-5005-b37a-ad0aa58e4cbc",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--32e7a0d6-bc9e-56d4-870d-73b4e550faa9",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--90d0cefa-4fea-5af2-9228-a9605b53a36a",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--8b3a03c5-400f-5282-b45e-e446dbe99809",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--badec0f3-9a39-5ef9-a7aa-fc51702f4350",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--f57626b7-603e-52dc-aecb-eea797c37a70",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--83bc4db8-779d-5a5c-9488-5f78416e4dbc",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--efa9345f-84f2-51cb-9d5b-ab77a6ffc302",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--d5b96659-6df0-5193-aea6-aa21c8d5ab77",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--bbdeb06f-b9bf-5388-bcb2-39da6a76bb00",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--eabee672-ef11-5fe5-a3aa-ad86b1d38b71",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--488eab69-5c9a-5a3e-8ea3-6b7d81bb464a",
+            "target_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--36a89f00-3439-508b-8b4f-82a615086968",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "Hijack Execution Flow: DLL",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1574/001",
+                    "external_id": "T1574.001"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--630f302f-8ef4-57cb-bc0e-25b1e013b7aa",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "target_ref": "attack-pattern--36a89f00-3439-508b-8b4f-82a615086968",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--5b7634b2-91b9-5b7e-a93a-a58c6b34f82d",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "Masquerading: Match Legitimate Name or Location",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1036/005",
+                    "external_id": "T1036.005"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--b3a7d958-bb3e-5ea6-82b9-3c5c62608069",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "target_ref": "attack-pattern--5b7634b2-91b9-5b7e-a93a-a58c6b34f82d",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--7804f2d7-175b-5906-9f35-e05ad90a9f43",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "Obfuscated Files or Information",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1027",
+                    "external_id": "T1027"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--f03c0d17-2b7b-5ed9-a7b0-bde17fbde7d8",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "target_ref": "attack-pattern--7804f2d7-175b-5906-9f35-e05ad90a9f43",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--606aa58a-6065-5893-a4bf-1f0815683e6c",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "Boot or Logon Autostart Execution: Registry Run Keys",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1547/001",
+                    "external_id": "T1547.001"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--70fa8437-ea90-509f-9ad5-f4bae4ce007d",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "target_ref": "attack-pattern--606aa58a-6065-5893-a4bf-1f0815683e6c",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--96915173-3f31-5b23-9291-b9e97464c346",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "Application Layer Protocol: Web Protocols",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1071/001",
+                    "external_id": "T1071.001"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--2ba40a0b-77e6-56bc-9a0a-975ee599203c",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "target_ref": "attack-pattern--96915173-3f31-5b23-9291-b9e97464c346",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--d2b2d736-aaff-51ae-854f-4e9def95a5d1",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "Encrypted Channel: Symmetric Cryptography",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1573/001",
+                    "external_id": "T1573.001"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--94cd0a46-7d8b-5c83-bccc-259e982d62fc",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "target_ref": "attack-pattern--d2b2d736-aaff-51ae-854f-4e9def95a5d1",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--bcc8627c-f98f-5cc4-a77d-cd178bb77e77",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "Non-Application Layer Protocol",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1095",
+                    "external_id": "T1095"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--2028fc1a-a353-5392-ad39-6d566bfb5134",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "target_ref": "attack-pattern--bcc8627c-f98f-5cc4-a77d-cd178bb77e77",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--b4f78c37-b11d-5d3c-a273-a61cdf55ae31",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "Indicator Removal: Clear Command History",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1070/003",
+                    "external_id": "T1070.003"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--a7f1d1d9-86b0-52e9-bba3-ba26bfa13bc3",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "relationship_type": "uses",
+            "source_ref": "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+            "target_ref": "attack-pattern--b4f78c37-b11d-5d3c-a273-a61cdf55ae31",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "note",
+            "spec_version": "2.1",
+            "id": "note--fb150631-4f4c-55a7-b3c4-ff941d88bd7d",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "abstract": "Additional hunting artifacts",
+            "content": "- string: Rust_WhiteBlack_2026_K8s_BD! (Hardcoded RC4 key decrypting the embedded VSHELL stager (strong static indicator))\n- string: mpclient_real.dll (DLL-proxy target (renamed genuine Defender DLL))\n- string: /api/v1/beacon (Dormant HTTPS backdoor path (length-gated branch, not reached in this build))\n- string: /home/vbccsb (Linux VSHELL developer build path (family/builder fingerprint))\n- string: log_de.log (VSHELL guard/log file (Windows %TEMP% and Linux $TMPDIR))\n- string: log_de-0.log (Rotated VSHELL guard/log file (Linux))\n- string: HISTFILE=/tmp/.del (Shell-history anti-forensics (Linux implant))\n- filename: cred.dat (1-byte install marker in %ProgramData%/Microsoft/Credentials)\n- string: WindowsVersionUpdater (Run-key value name referenced by the uninstall handler)\n- vhash: 2ae4e8508310db9b5a868735969a533c (VSHELL Linux build cluster (1,299 VT retrohunt matches; shared with C2-confirmed samples))\n- vhash: c9cb406017b455c727b936767e0c8bf7 (VSHELL Linux build cluster (1,266 VT retrohunt matches; shared with C2-confirmed samples))\n- sha256: 8a849239c122d0fb769216541bcc7245e6fce19e7eb861dfcf9feb3bb98a773f (CANDIDATE (peexe); tied to C2 92.38.178.53 by VT relationship, beacon not confirmed)\n- sha256: 9f14151c038fd8d03989874a7e9384719c017f4edd7ad4f1eca98e2c6688505e (CANDIDATE (peexe); tied to C2 92.38.178.53 by VT relationship, beacon not confirmed)\n- sha256: 52dfb511ff4d1281a32c80a6156c7dccb345391a95fccd4f0d7ce7e5326f51e6 (CANDIDATE (peexe); tied to C2 92.38.178.53 by VT relationship, beacon not confirmed)\n- sha256: b22ee23e8f1acd4e2d9426aa4beefea063da18f78fbb6b60beb29307a4fa4661 (CANDIDATE (pedll); tied to C2 92.38.178.53 by VT relationship, beacon not confirmed)\n- sha256: cb100ae3ac89925c729499a5c2b4ba61ed0bb96ee4140e0c5b1a71d5fdd5fd0f (CANDIDATE (peexe); tied to C2 92.38.178.53 by VT relationship, beacon not confirmed)\n- sha256: 115106a8b467df7634f6cbe4a8fa8c417ce141bc03cfc999ce9a156f3a16f9d5 (CANDIDATE (peexe); tied to C2 92.38.178.53 by VT relationship, beacon not confirmed)\n- sha256: 02a1e0038606f378b0f2aebac3250f5c54e0f47b462fb66278cb31bf3ffd5d06 (CANDIDATE (shell); tied to C2 92.38.178.53 by VT relationship, beacon not confirmed)\n- sha256: 90fac94419a2020ffa7a3b1ad7126e4c4c07bf0d93d4eb548bfd6ce5e69559f3 (CANDIDATE (shell); tied to C2 92.38.178.53 by VT relationship, beacon not confirmed)\n- sha256: 6f93240467dc11da5d3b2abcb37f828c0ed5bb232b00d37472c7e0d79ee2bdad (CANDIDATE (text); tied to C2 92.38.178.53 by VT relationship, beacon not confirmed)\n- sha256: dcfd6dda05a211788b23dffcbf93cb1c5834f06d48e3cfd5e2b2a64ef886f86b (CANDIDATE (bat); tied to C2 92.38.178.53 by VT relationship, beacon not confirmed)\n- sha256: 83b52e6d22bdefd7bab1bfabafeb87e38a9fd9b046d27fda851b8482d54c1b34 (CANDIDATE (bat); tied to C2 92.38.178.53 by VT relationship, beacon not confirmed)\n- sha256: 89a9ba4041419654237e3292090d59185b23e1fbf75295910c1e382607cb1299 (CANDIDATE (zip); tied to C2 92.38.178.53 by VT relationship, beacon not confirmed)\n- sha256: 3453d4249c126e45117e9f10e8710069eb22283750479eb322e70f1e14d4790f (CANDIDATE (zip); tied to C2 92.38.178.53 by VT relationship, beacon not confirmed)\n- sha256: 9163af8b3eb9e7180f3daf18147cb56c1b6c26818da54b5d8f0467624e44c530 (CANDIDATE (zip); tied to C2 92.38.178.53 by VT relationship, beacon not confirmed)\n- sha256: 23d32b79f3e71e41c2eb3d8811f58f72a2b6b5eb04c0981f16f61ab009945054 (CANDIDATE (text); tied to C2 92.38.178.53 by VT relationship, beacon not confirmed)",
+            "object_refs": [
+                "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59"
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "report",
+            "spec_version": "2.1",
+            "id": "report--1aaeb2bf-6632-5e8d-8461-62353d8bf0e0",
+            "created_by_ref": "identity--6a605d30-fd2d-51f2-9c32-4ad2624825ec",
+            "created": "2026-12-15T00:00:00.000Z",
+            "modified": "2026-12-15T00:00:00.000Z",
+            "name": "Two Paths, One DLL: a Rust VSHELL loader and its dormant HTTPS backdoor (StormBamboo)",
+            "description": "Additive analysis to Volexity's 2026-12-10 StormBamboo report. A fake Windows Defender mpclient.dll is a bespoke Rust loader that DLL-proxies the genuine mpclient_real.dll and RC4-decrypts (key Rust_WhiteBlack_2026_K8s_BD!) an embedded 2,100-byte VSHELL stager; a second, length-gated branch implements an HTTPS /api/v1/beacon backdoor that this build does not reach (dormant). The same actor runs cross-platform VSHELL (Windows/Linux/macOS) from one C2, 92.38.178.53, on ports 65532/65533 with stager URLs GET /?a=<arch>&h=<ip>&t=ws_&p=<port>. Static RE recovered a Linux implant fingerprint (build path /home/vbccsb, guard files log_de.log/log_de-0.log, HISTFILE=/tmp/.del anti-forensics) tied together in one path-builder routine; this is a VSHELL-family (builder) fingerprint, not actor-exclusive.",
+            "report_types": [
+                "malware",
+                "threat-report"
+            ],
+            "published": "2026-12-15T00:00:00Z",
+            "object_refs": [
+                "malware--b6f583b3-da3f-5a1f-ac2a-2d1619440a59",
+                "indicator--72058c32-9e1f-5ed3-909d-412a687aa2ed",
+                "indicator--382a3a45-5cbd-502b-b9d8-4692d4183bc7",
+                "indicator--6b58df4a-8301-5984-98bc-479dc387de25",
+                "indicator--13f969d6-3f86-5d70-bac0-c53ca851968d",
+                "indicator--d37de0b1-dda2-51d0-bc77-3f2297d04eed",
+                "indicator--3cdd5571-7114-5f1e-b6cd-234af49dd008",
+                "indicator--5ef22041-5c1d-5012-9ae7-142051a24ecf",
+                "indicator--f111b3a6-150e-5741-84f0-5254149604a0",
+                "indicator--9cab2deb-fe4b-5abe-a105-141aae0fd4e5",
+                "indicator--c3cf9416-a444-5ce2-8298-516d1b3ebe60",
+                "indicator--aad643c6-d874-5f7e-a1cd-58afbea02b6b",
+                "indicator--e310e2f4-7985-5a0b-b768-088547c21d10",
+                "indicator--63d42946-0544-5966-9fb4-8d0788d7ca4b",
+                "indicator--11905e39-d297-5912-bee9-22e73fdd40aa",
+                "indicator--c7bc6d90-86e2-5257-8494-66c6fc16b9a2",
+                "indicator--bc6499e3-e69b-5958-8ccc-c881466049a0",
+                "indicator--f6ed2749-2945-5f42-8b70-b9990f6017c0",
+                "indicator--35bd1b4c-8bfe-5547-95f5-37f128eb2f8b",
+                "indicator--e25c0010-be3e-591b-b700-2543cc67ffda",
+                "indicator--0d371d93-e063-53bd-afa7-2c3a909ea7e8",
+                "indicator--6bebf1f6-a365-5c1b-af30-fd0491065c71",
+                "indicator--a6bad68b-48d1-5025-9625-eca6a2d6d611",
+                "indicator--61dc5e2c-33a8-5219-93a4-8329f72aaa31",
+                "indicator--22d2a763-0fb3-5209-be8d-693e43fdc5ae",
+                "indicator--3f16f280-88c2-57c8-a02a-525917473cbd",
+                "indicator--f605474a-62e1-5393-8722-463f53797dfe",
+                "indicator--d698efd4-fa9a-59c7-8277-f554e6fa3138",
+                "indicator--f2ce5a15-5109-50fb-948c-159ec33b8f69",
+                "indicator--d40313d6-15aa-5a9e-8668-e4ca889820d0",
+                "indicator--aac8d7f9-64b8-5a38-b899-f0ef9656886e",
+                "indicator--371e3a1f-97a3-5bc9-aa95-7de4e3e2228d",
+                "indicator--214dd384-63d0-5dbe-b367-fcce2c0ea0c5",
+                "indicator--8cc7dca5-b68d-5638-99ed-896f81bd70b7",
+                "indicator--7355f027-7fdd-540a-9727-3202d5e3dd51",
+                "indicator--32e7a0d6-bc9e-56d4-870d-73b4e550faa9",
+                "indicator--8b3a03c5-400f-5282-b45e-e446dbe99809",
+                "indicator--f57626b7-603e-52dc-aecb-eea797c37a70",
+                "indicator--efa9345f-84f2-51cb-9d5b-ab77a6ffc302",
+                "indicator--bbdeb06f-b9bf-5388-bcb2-39da6a76bb00",
+                "indicator--488eab69-5c9a-5a3e-8ea3-6b7d81bb464a",
+                "relationship--770d9485-7f5a-5709-a784-cfdd7b57e143",
+                "relationship--310dc2f2-9878-5109-8652-5580a3db86d7",
+                "relationship--8180c613-fa87-5305-8476-3332532b0daf",
+                "relationship--ad24504a-c0e1-5e53-810b-6a2253a5180e",
+                "relationship--96363e85-cd46-5679-9713-a89f33bf6848",
+                "relationship--b5d4eb96-4995-5b04-bcff-869cf3175d3b",
+                "relationship--f48c1573-0e23-5cc1-b147-ed44af4b6fbb",
+                "relationship--d833ae44-b6ad-5108-acec-5c7949860772",
+                "relationship--0df13306-e31c-5b9c-b491-f5de33889724",
+                "relationship--53bbadd3-2505-5773-852b-0bfe263c8288",
+                "relationship--02fd7660-bcb9-5845-8f32-8fed4b798832",
+                "relationship--492ea91f-20f2-54fd-9b9b-91890f845662",
+                "relationship--5eede312-6ab7-5c00-9561-7b6c7e838273",
+                "relationship--98ac4b3a-1992-5271-b0aa-660d0a2f178e",
+                "relationship--b765ca9e-8326-5f73-b684-db154ad0c996",
+                "relationship--baa3cd31-f26d-5ca1-b4ad-b40fd96d3d06",
+                "relationship--7962b686-3ba2-5ac9-a779-8da9bc660cbc",
+                "relationship--91c3a191-51c3-5e16-89e0-09c9512dff81",
+                "relationship--aeaf7846-95b3-5636-8f7a-7723ab0a60b1",
+                "relationship--41ede791-fab9-501d-a4dc-4d228bd7f4f0",
+                "relationship--406f2fd1-cafc-56d0-9371-d4449693fd53",
+                "relationship--1044e20f-d0de-5545-b8c4-c85b087151ef",
+                "relationship--7770cc44-5582-5f40-ba1d-ff09ecb204aa",
+                "relationship--2dd55c07-0539-5bbd-868c-a63fbbaa2e29",
+                "relationship--d0427452-3444-5045-9750-ae3e54d33b12",
+                "relationship--62c0145d-873c-572b-9dd9-97bd49fa5507",
+                "relationship--f65ebb58-1991-5fe7-8dde-19490910be11",
+                "relationship--65019742-e48e-58ad-9887-bf368c860dfc",
+                "relationship--7d067ac8-c2cb-54d4-9884-fb1edb3eb41e",
+                "relationship--6a41bb9a-4eea-5995-ae2d-f710ba47a477",
+                "relationship--a1221f56-3ab9-5a0a-860c-441437240ddb",
+                "relationship--c3c39574-ccdf-5c7d-a5c0-c7b1bde21176",
+                "relationship--cbf85cec-e7b1-5992-8194-f754846eacce",
+                "relationship--343312ce-9b83-54d5-bfe3-8ae70d040814",
+                "relationship--47293022-c2e8-5005-b37a-ad0aa58e4cbc",
+                "relationship--90d0cefa-4fea-5af2-9228-a9605b53a36a",
+                "relationship--badec0f3-9a39-5ef9-a7aa-fc51702f4350",
+                "relationship--83bc4db8-779d-5a5c-9488-5f78416e4dbc",
+                "relationship--d5b96659-6df0-5193-aea6-aa21c8d5ab77",
+                "relationship--eabee672-ef11-5fe5-a3aa-ad86b1d38b71",
+                "attack-pattern--36a89f00-3439-508b-8b4f-82a615086968",
+                "relationship--630f302f-8ef4-57cb-bc0e-25b1e013b7aa",
+                "attack-pattern--5b7634b2-91b9-5b7e-a93a-a58c6b34f82d",
+                "relationship--b3a7d958-bb3e-5ea6-82b9-3c5c62608069",
+                "attack-pattern--7804f2d7-175b-5906-9f35-e05ad90a9f43",
+                "relationship--f03c0d17-2b7b-5ed9-a7b0-bde17fbde7d8",
+                "attack-pattern--606aa58a-6065-5893-a4bf-1f0815683e6c",
+                "relationship--70fa8437-ea90-509f-9ad5-f4bae4ce007d",
+                "attack-pattern--96915173-3f31-5b23-9291-b9e97464c346",
+                "relationship--2ba40a0b-77e6-56bc-9a0a-975ee599203c",
+                "attack-pattern--d2b2d736-aaff-51ae-854f-4e9def95a5d1",
+                "relationship--94cd0a46-7d8b-5c83-bccc-259e982d62fc",
+                "attack-pattern--bcc8627c-f98f-5cc4-a77d-cd178bb77e77",
+                "relationship--2028fc1a-a353-5392-ad39-6d566bfb5134",
+                "attack-pattern--b4f78c37-b11d-5d3c-a273-a61cdf55ae31",
+                "relationship--a7f1d1d9-86b0-52e9-bba3-ba26bfa13bc3",
+                "note--fb150631-4f4c-55a7-b3c4-ff941d88bd7d"
+            ],
+            "external_references": [
+                {
+                    "source_name": "article",
+                    "url": "https://medium.com/@seifreed/reversing-a-vshell-loader-and-its-dormant-https-backdoor-71023fbbf35b"
+                },
+                {
+                    "source_name": "reference",
+                    "url": "https://www.volexity.com/blog/2026/12/10/stormbamboo-exploits-a-disaster-in-nepal-for-targeted-spear-phishing/"
+                },
+                {
+                    "source_name": "reference",
+                    "url": "https://tibcert.org/"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        }
+    ]
+}
